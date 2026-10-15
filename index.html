@@ -43,6 +43,47 @@ window.addEventListener('error', function(e){
     padding:14px; margin-bottom:12px;
   }
   .card h2{font-size:13px; margin:0 0 10px 0; color:var(--muted-dark); font-weight:600;}
+  /* Inicio: diseño ejecutivo oscuro con cinta (todas las tarjetas) */
+  .card.cv1{
+    position:relative; width:75%; margin:34px auto 12px;
+    background:linear-gradient(160deg,#0F2236 0%,#16314D 100%); border:1px solid rgba(201,169,110,.55);
+    border-radius:12px; box-shadow:0 6px 16px rgba(5,10,20,.35); padding:30px 14px 16px; text-align:center;
+  }
+  .negocio-nombre + .card.cv1{margin-top:52px;}
+  .row > .card.cv1{flex:none; margin:0 auto;}
+  .card.cv1 h2{
+    position:absolute; top:0; right:12px; width:75%; min-height:34px; margin:0; padding:4px 34px 4px 10px;
+    -webkit-transform:translateY(-50%); transform:translateY(-50%);
+    display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.15;
+    background:linear-gradient(180deg,#E6EAEE 0%,#B7BEC6 100%); border:1.5px solid #C9A96E; border-radius:6px;
+    color:#16314D; font-size:10.5px; font-weight:700; letter-spacing:.8px; text-transform:uppercase;
+    box-shadow:0 3px 8px rgba(5,10,20,.35);
+  }
+  .card.cv1 .cv1-ico{
+    position:absolute; right:4px; top:50%; margin-top:-12px; width:24px; height:24px; border-radius:50%;
+    background:#EEF1F4; border:1.5px solid #C9A96E; display:flex; align-items:center; justify-content:center;
+  }
+  .card.cv1 .stat-big{color:#F6F1E4; font-family:Georgia,'Times New Roman',serif; font-size:34px; font-weight:700; letter-spacing:.5px;}
+  .card.cv1 .top-item{color:#F6F1E4; border-bottom:1px solid rgba(201,169,110,.28);}
+  .card.cv1 .empty-state{color:#B9C6D6; padding:14px 6px;}
+  /* Venta: tarjetas con cinta azul Prusia */
+  .card.cinta{position:relative; margin-top:34px; padding-top:30px;}
+  .card.cinta h2{
+    position:absolute; top:0; right:12px; width:75%; min-height:34px; margin:0; padding:4px 34px 4px 10px;
+    -webkit-transform:translateY(-50%); transform:translateY(-50%);
+    display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.15;
+    background:linear-gradient(160deg,#0F2236 0%,#16314D 100%); border:1.5px solid #C9A96E; border-radius:6px;
+    color:#FFFFFF; font-size:10.5px; font-weight:700; letter-spacing:.8px; text-transform:uppercase;
+    box-shadow:0 3px 8px rgba(5,10,20,.35);
+  }
+  .card.cinta h2::after{
+    content:''; position:absolute; right:4px; top:50%; margin-top:-12px; width:24px; height:24px; border-radius:50%;
+    background-color:#EEF1F4; background-position:center; background-repeat:no-repeat; background-size:14px 14px;
+    border:1.5px solid #C9A96E; box-sizing:border-box;
+  }
+  .card.cinta.i-doc h2::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316314D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='12' y1='18' x2='12' y2='12'/%3E%3Cline x1='9' y1='15' x2='15' y2='15'/%3E%3C/svg%3E");}
+  .card.cinta.i-cart h2::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316314D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='20' r='1.5'/%3E%3Ccircle cx='18' cy='20' r='1.5'/%3E%3Cpath d='M2 3h3l2.7 11.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6'/%3E%3C/svg%3E");}
+  .card.cinta.i-cal h2::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316314D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3C/svg%3E");}
   .negocio-nombre{font-size:14px; font-weight:700; color:var(--text); text-align:center; margin-bottom:12px;}
   .stat-big{font-size:20px; font-weight:700; color:var(--primary);}
   .stat-label{font-size:11px; color:var(--muted-dark);}
@@ -98,7 +139,7 @@ window.addEventListener('error', function(e){
     touch-action:manipulation; -webkit-tap-highlight-color:transparent;
   }
   button.btn-premium.principal{
-    min-height:58px; font-size:16px; border-color:rgba(214,184,126,.65);
+    min-height:44px; font-size:12px; padding:9px 8px; border-color:rgba(214,184,126,.65);
     box-shadow:inset 0 1px 0 rgba(226,200,146,.32), 0 6px 14px rgba(5,10,20,.38);
   }
   .row > button.btn-premium.principal{flex:1.5;}
@@ -190,46 +231,46 @@ window.addEventListener('error', function(e){
   <!-- PESTAÑA 1: RESUMEN -->
   <section id="tab1" class="tab-content active">
     <div class="negocio-nombre">TCP La Gloria de Dios</div>
-    <div class="card">
-      <h2>Total vendido hoy</h2>
+    <div class="card cv1">
+      <h2>Total vendido hoy<span class="cv1-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#16314D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 11.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/></svg></span></h2>
       <div class="stat-big" id="t1-total">$0.00</div>
     </div>
-    <div class="row">
-      <div class="card">
-        <h2>Reportes cerrados</h2>
+    <div class="row" style="margin:34px 0 12px;">
+      <div class="card cv1">
+        <h2>Reportes cerrados<span class="cv1-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#16314D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span></h2>
         <div class="stat-big" id="t1-reportes">0</div>
       </div>
     </div>
-    <div class="card">
-      <h2>Pagos por tipo</h2>
+    <div class="card cv1">
+      <h2>Pagos por tipo<span class="cv1-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#16314D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span></h2>
       <div id="t1-pagos">
         <div class="top-item"><span>Transferencia:&nbsp;&nbsp;[0]</span><span>$0.00</span></div>
         <div class="top-item"><span>Efectivo:&nbsp;&nbsp;[0]</span><span>$0.00</span></div>
         <div class="top-item"><span>Mixto:&nbsp;&nbsp;[0]</span><span>$0.00</span></div>
       </div>
     </div>
-    <div class="card">
-      <h2>Más vendidos hoy (por cantidad)</h2>
+    <div class="card cv1">
+      <h2>Más vendidos hoy (por cantidad)<span class="cv1-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#16314D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span></h2>
       <div id="t1-top3"><div class="empty-state">Aún no hay ventas cerradas hoy.</div></div>
     </div>
-    <div class="card">
-      <h2>Fin de jornada</h2>
-      <div class="row" style="align-items:center;">
+    <div class="card cv1">
+      <h2>Fin de jornada<span class="cv1-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#16314D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span></h2>
+      <div class="row">
         <button class="btn-premium principal" id="btnExportar">Exportar día (Excel)</button>
-        <button class="danger" id="btnBorrarDatos">Borrar datos del día</button>
+        <button class="btn-premium principal" id="btnBorrarDatos">Borrar datos del día</button>
       </div>
     </div>
   </section>
 
   <!-- PESTAÑA 2: VENTA -->
   <section id="tab2" class="tab-content">
-    <div id="sinReporte" class="card">
+    <div id="sinReporte" class="card cinta i-doc">
       <h2>Sin reporte activo</h2>
       <p style="font-size:14px;color:var(--muted);margin-top:0">Crea un nuevo reporte de venta para empezar a escanear productos.</p>
       <button class="primary" id="btnNuevoReporte">+ Nuevo reporte de venta</button>
     </div>
 
-    <div id="reporteActivo" class="card" style="display:none">
+    <div id="reporteActivo" class="card cinta i-cart" style="display:none">
       <h2 id="rNombre">Reporte de venta</h2>
       <div class="row" style="margin-bottom:12px">
         <button class="primary" id="btnEscanear" style="padding:6px 14px">Escanear producto</button>
@@ -251,7 +292,7 @@ window.addEventListener('error', function(e){
       </div>
     </div>
 
-    <div class="card">
+    <div class="card cinta i-cal">
       <h2>Ventas del día</h2>
       <div id="listaVentasCompletadas"><div class="empty-state">Aún no hay ventas cerradas hoy.</div></div>
     </div>
