@@ -14,8 +14,8 @@
     "window-controls-overlay"
   ],
   "orientation": "portrait",
-  "background_color": "#0B5CA8",
-  "theme_color": "#083E73",
+  "background_color": "#F0F5FA",
+  "theme_color": "#F0F5FA",
   "categories": [
     "business",
     "finance",
