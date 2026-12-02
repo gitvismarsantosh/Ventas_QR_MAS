@@ -2,13 +2,13 @@
   "name": "Ventas QR v. 1.0.29",
   "short_name": "Ventas QR",
   "description": "Punto de venta con escaneo QR, reportes de venta y exportación diaria a Excel",
-  "id": "./",
+  "id": "./VentasQR",
   "start_url": "./index.html",
-  "scope": "./",
+  "scope": "./https://gitvismarsantosh.github.io/Ventas_QR_MAS/",
   "display": "standalone",
   "orientation": "landscape",
-  "background_color": "#F5F7F6",
-  "theme_color": "#0F6E5B",
+  "background_color": "#f33838",
+  "theme_color": "#f3b8b8",
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -37,5 +37,34 @@
   ],
   "categories": [
     "business"
-  ]
+  ],
+  "related_applications": [
+    {
+      "platform": "play",
+      "url": "Www.baratieapp.com",
+      "id": "Baratie"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Maun",
+      "url": "https://gitvismarsantosh.github.io/Ventas_QR_MAS/",
+      "description": "Aplicacion"
+    }
+  ],
+  "protocol_handlers": [
+    {
+      "protocol": "Prot1",
+      "url": "https://gitvismarsantosh.github.io/Ventas_QR_MAS/"
+    }
+  ],
+  "share_target": {
+    "method": "GET",
+    "action": "/gitvismarsantosh.github.io/Ventas_QR_MAS/",
+    "params": {
+      "title": "Ventas",
+      "text": "Ventas usando QR",
+      "url": "https://gitvismarsantosh.github.io/Ventas_QR_MAS/"
+    }
+  }
 }
