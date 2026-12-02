@@ -2,6 +2,7 @@
   "name": "Ventas QR v. 1.0.0",
   "short_name": "Ventas QR v. 1.0.0",
   "description": "Punto de venta con escaneo QR, reportes de venta y exportación diaria a Excel",
+  "id": "./",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -9,7 +10,8 @@
   "background_color": "#F5F7F6",
   "theme_color": "#0F6E5B",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
