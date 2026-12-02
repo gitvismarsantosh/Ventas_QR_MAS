@@ -1,5 +1,5 @@
 {
-  "id": "./",
+  "id": "./Ventas",
   "name": "Ventas QR v. 1.0.0",
   "short_name": "Ventas QR",
   "description": "Punto de venta con escaneo QR, reportes de venta y exportación diaria a Excel",
@@ -8,16 +8,45 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "window-controls-overlay"
+  ],
   "orientation": "portrait",
   "background_color": "#0B5CA8",
   "theme_color": "#083E73",
-  "categories": ["business", "finance", "productivity", "shopping"],
+  "categories": [
+    "business",
+    "finance",
+    "productivity",
+    "shopping"
+  ],
   "prefer_related_applications": false,
-  "launch_handler": { "client_mode": ["navigate-existing", "auto"] },
+  "launch_handler": {
+    "client_mode": [
+      "navigate-existing",
+      "auto"
+    ]
+  },
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
