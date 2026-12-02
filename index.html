@@ -66,6 +66,19 @@ window.addEventListener('error', function(e){
   .card.cv1 .stat-big{color:#F6F1E4; font-family:Georgia,'Times New Roman',serif; font-size:34px; font-weight:700; letter-spacing:.5px;}
   .card.cv1 .top-item{color:#F6F1E4; border-bottom:1px solid rgba(201,169,110,.28);}
   .card.cv1 .empty-state{color:#B9C6D6; padding:14px 6px;}
+  .card.cv1 .acceso-fila{display:flex; align-items:center; gap:10px; margin-bottom:10px;}
+  .card.cv1 .acceso-fila label{margin:0; width:62px; flex-shrink:0; text-align:left; color:#F6F1E4; font-size:13px; font-weight:600;}
+  .card.cv1 .acceso-fila input{
+    flex:1; min-width:0; width:auto; padding:9px 10px; font-size:14px; color:#F6F1E4; background:#0B1826;
+    border:1px solid rgba(201,169,110,.45); border-radius:6px;
+  }
+  .card.cv1 .acceso-sesion{color:#F6F1E4; font-size:13px; line-height:1.7; margin-bottom:10px;}
+  #btnEntrar, #btnSalir{width:100%;}
+  #cardCrearUsuario label{color:var(--muted-dark);}
+  #cardCrearUsuario input[type=password]{
+    width:100%; padding:10px; border:1px solid var(--border); border-radius:0; font-size:15px;
+    background:var(--primary-dark); color:var(--text);
+  }
   /* Venta: tarjetas con cinta azul Prusia */
   .card.cinta{position:relative; margin-top:34px; padding-top:30px;}
   .card.cinta h2{
@@ -231,6 +244,18 @@ window.addEventListener('error', function(e){
   <!-- PESTAÑA 1: RESUMEN -->
   <section id="tab1" class="tab-content active">
     <div class="negocio-nombre">TCP La Gloria de Dios</div>
+    <div class="card cv1" id="cardAcceso">
+      <h2>Acceso<span class="cv1-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#16314D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></h2>
+      <div id="accesoForm">
+        <div class="acceso-fila"><label for="loginUsuario">Usuario:</label><input type="text" id="loginUsuario" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+        <div class="acceso-fila"><label for="loginPin">Pin:</label><input type="password" id="loginPin" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+        <button class="btn-premium principal" id="btnEntrar">Entrar</button>
+      </div>
+      <div id="accesoSesion" style="display:none">
+        <div class="acceso-sesion" id="accesoSesionTxt"></div>
+        <button class="btn-premium principal" id="btnSalir">Cerrar sesión</button>
+      </div>
+    </div>
     <div class="card cv1">
       <h2>Total vendido hoy<span class="cv1-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#16314D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 11.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/></svg></span></h2>
       <div class="stat-big" id="t1-total">$0.00</div>
@@ -360,6 +385,14 @@ window.addEventListener('error', function(e){
         <button class="ajuste-icono" data-ajuste="Productos"><span class="ico">📦</span>Catálogo de productos</button>
         <button class="ajuste-icono" data-ajuste="Unidades"><span class="ico">📏</span>Catálogo de unidades de medida</button>
         <button class="ajuste-icono" data-ajuste="IPB"><span class="ico"><svg viewBox="0 0 40 48" width="34" height="40" aria-hidden="true"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#C0392B" stroke-width="2"/><path d="M26 2v10h10" fill="#F6D5D1" stroke="#C0392B" stroke-width="2"/><rect x="4" y="24" width="32" height="14" fill="#C0392B"/><text x="20" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#fff">PDF</text></svg></span>Generar IPB</button>
+      </div>
+      <div class="card" id="cardCrearUsuario" style="display:none">
+        <h2>Crear usuario</h2>
+        <div class="field"><label>Tipo</label><div style="color:var(--text-dark); font-weight:600;">Cajero</div></div>
+        <div class="field"><label for="nuUsuario">Usuario</label><input type="text" id="nuUsuario" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+        <div class="field"><label for="nuPin">Pin</label><input type="password" id="nuPin" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+        <button class="primary" id="btnCrearUsuario">Crear cajero</button>
+        <div id="listaCajeros" style="margin-top:12px;"></div>
       </div>
     </div>
     <div id="ajusteDatos" class="ajuste-vista" style="display:none">
@@ -1511,6 +1544,89 @@ document.getElementById('btnIPB').onclick = async ()=>{
   a.click();
 };
 
+/* ======================= ACCESO Y USUARIOS ======================= */
+function nuevoSalt(){
+  const a = new Uint8Array(8); crypto.getRandomValues(a);
+  return Array.from(a).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function hashPin(pin, salt){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt+':'+pin));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function obtenerUsuarios(){
+  const c = await idbGet('config','usuarios');
+  return c && c.valor ? c.valor : [];
+}
+async function guardarUsuarios(lista){ await idbPut('config', {clave:'usuarios', valor:lista}); }
+async function asegurarUsuarios(){
+  const lista = await obtenerUsuarios();
+  if(!lista.some(u=>u.rol==='admin')){
+    const salt = nuevoSalt();
+    lista.unshift({usuario:'Admin', rol:'admin', salt, hash: await hashPin('ABC123', salt)});
+    await guardarUsuarios(lista);
+  }
+}
+async function obtenerSesion(){
+  const c = await idbGet('config','sesion');
+  return c && c.valor ? c.valor : null;
+}
+const ROL_TEXTO = {admin:'Administrador', cajero:'Cajero'};
+async function renderListaCajeros(){
+  const cajeros = (await obtenerUsuarios()).filter(u=>u.rol==='cajero');
+  document.getElementById('listaCajeros').innerHTML = cajeros.length
+    ? cajeros.map(u=>`<div style="padding:6px 0; border-bottom:1px solid var(--border-light); font-size:13px; color:var(--text-dark);">Cajero: <b>${escapeHtml(u.usuario)}</b></div>`).join('')
+    : '<div class="empty-state">Aún no hay cajeros creados.</div>';
+}
+async function renderAcceso(){
+  const ses = await obtenerSesion();
+  document.getElementById('accesoForm').style.display = ses ? 'none' : 'block';
+  document.getElementById('accesoSesion').style.display = ses ? 'block' : 'none';
+  if(ses){
+    document.getElementById('accesoSesionTxt').innerHTML =
+      'Usuario: <b>'+escapeHtml(ses.usuario)+'</b><br>Tipo: '+escapeHtml(ROL_TEXTO[ses.rol]||ses.rol);
+  }
+  const esAdmin = !!ses && ses.rol==='admin';
+  document.getElementById('cardCrearUsuario').style.display = esAdmin ? 'block' : 'none';
+  if(esAdmin) await renderListaCajeros();
+}
+document.getElementById('btnEntrar').onclick = async ()=>{
+  const u = document.getElementById('loginUsuario').value.trim();
+  const p = document.getElementById('loginPin').value;
+  if(!u || !p){ toast('Escribe el usuario y el pin.', 'error'); return; }
+  const user = (await obtenerUsuarios()).find(x=>x.usuario.toLowerCase()===u.toLowerCase());
+  if(!user || (await hashPin(p, user.salt)) !== user.hash){
+    document.getElementById('loginPin').value = '';
+    toast('Usuario o pin incorrectos.', 'error');
+    return;
+  }
+  await idbPut('config', {clave:'sesion', valor:{usuario:user.usuario, rol:user.rol}});
+  document.getElementById('loginUsuario').value = '';
+  document.getElementById('loginPin').value = '';
+  await renderAcceso();
+  toast('Sesión iniciada: '+user.usuario);
+};
+document.getElementById('btnSalir').onclick = async ()=>{
+  await idbDelete('config','sesion');
+  await renderAcceso();
+  toast('Sesión cerrada.');
+};
+document.getElementById('btnCrearUsuario').onclick = async ()=>{
+  const ses = await obtenerSesion();
+  if(!ses || ses.rol!=='admin'){ toast('Solo el Admin puede crear usuarios.', 'error'); return; }
+  const u = document.getElementById('nuUsuario').value.trim();
+  const p = document.getElementById('nuPin').value;
+  if(!u || !p){ toast('Usuario y pin son obligatorios.', 'error'); return; }
+  const lista = await obtenerUsuarios();
+  if(lista.some(x=>x.usuario.toLowerCase()===u.toLowerCase())){ toast('Ese usuario ya existe.', 'error'); return; }
+  const salt = nuevoSalt();
+  lista.push({usuario:u, rol:'cajero', salt, hash: await hashPin(p, salt)});
+  await guardarUsuarios(lista);
+  document.getElementById('nuUsuario').value = '';
+  document.getElementById('nuPin').value = '';
+  await renderListaCajeros();
+  toast('Cajero creado: '+u);
+};
+
 /* ======================= PANEL DE AJUSTES ======================= */
 const DATOS_GENERALES_DEF = {negocio:'TCP La Gloria de Dios', telefono:'', direccion:'', vendedor:''};
 async function obtenerDatosGenerales(){
@@ -1942,6 +2058,7 @@ document.querySelectorAll('nav.tabbar button').forEach(btn=>{
 (async function init(){
   await openDB();
   await aplicarNombreNegocio();
+  try{ await asegurarUsuarios(); await renderAcceso(); }catch(e){ console.warn('Acceso no disponible:', e); }
   await sembrarCatalogosIniciales();
   await reiniciarCatalogoProductosUnaVez();
   await asegurarJornada();
