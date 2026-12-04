@@ -4,8 +4,8 @@ const CACHE_NAME = 'compras-q-v30';
 const CORE = ['./', './index.html', './manifest.json'];
 // Opcionales: si no se pueden descargar, la app funciona igual
 const OPCIONALES = [
-  './icons/icon-192.png',
-  './icons/icon-512.png',
+  './Icons/icon-192.png',
+  './Icons/icon-512.png',
   'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js'
 ];
 
