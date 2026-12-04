@@ -1,4 +1,4 @@
-const CACHE_NAME = 'compras-q-v29';
+const CACHE_NAME = 'compras-q-v30';
 
 // Imprescindibles: si alguno falla, la instalación falla y se conserva la versión anterior
 const CORE = ['./', './index.html', './manifest.json'];
