@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ventas QR v. 1.0.0</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#083E73">
-<link rel="icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#59A9F5">
+<link rel="icon" href="Icons/icon-192.png">
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" onerror="window.jsQRfalloRed=true"></script>
 <script>
 window.addEventListener('error', function(e){
@@ -216,6 +216,558 @@ window.addEventListener('error', function(e){
   .dlg-acciones{display:flex; gap:10px; justify-content:flex-end;}
   .dlg-btn{background:#0A2A4D; color:#FFFFFF; border:2px solid #0A2A4D; border-radius:8px; padding:8px 16px; font-size:14px; font-weight:700; cursor:pointer;}
   .dlg-btn.dlg-sec{background:transparent; color:#0A2A4D;}
+
+/* =========================================================
+   REDISEÑO TABLET KB10 · 1280 × 800 · 16:10 LANDSCAPE
+   Capa visual: conserva estructura, IDs y lógica existentes.
+   ========================================================= */
+:root{
+  color-scheme:light;
+  --bg:#F3F7FB;
+  --surface:#FFFFFF;
+  --primary:#59A9F5;
+  --primary-dark:#EAF4FE;
+  --accent:#1676C5;
+  --text:#18334D;
+  --text-dark:#18334D;
+  --muted:#718398;
+  --muted-dark:#718398;
+  --border:#DCE6F0;
+  --border-light:#E8EEF5;
+  --danger:#C83D4B;
+  --success:#25845B;
+}
+html,body{width:100%;min-height:100%;background:var(--bg);}
+body{
+  min-height:100vh; min-height:100dvh; overflow:hidden;
+  color:var(--text); background:var(--bg);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+header{
+  position:fixed; z-index:20; top:0; left:184px; right:0; height:66px;
+  padding:0 30px; display:flex; align-items:center; justify-content:space-between;
+  background:#FFFFFF; color:var(--text); border-bottom:1px solid var(--border);
+}
+header h1{font-size:18px;font-weight:700;letter-spacing:-.35px;color:#18334D;}
+header .fecha{font-size:13px;color:#718398;opacity:1;font-weight:500;}
+main{
+  position:fixed; top:66px; right:0; bottom:0; left:184px;
+  width:auto; height:auto; min-height:0; overflow:auto;
+  padding:22px 28px 28px; background:var(--bg);
+  overscroll-behavior:contain;
+}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+nav.tabbar{
+  position:fixed; z-index:30; inset:0 auto 0 0; width:184px;
+  padding:22px 12px; display:flex; flex-direction:column; align-items:stretch; gap:7px;
+  background:#FFFFFF; border-right:1px solid var(--border);
+}
+nav.tabbar::before{
+  content:"VENTAS QR"; display:block; padding:5px 12px 24px;
+  color:#18334D; font-size:15px; font-weight:800; letter-spacing:1.1px;
+}
+nav.tabbar button{
+  position:relative; flex:0 0 54px; width:100%; min-height:54px; padding:0 14px;
+  display:flex; flex-direction:row; justify-content:flex-start; align-items:center; gap:13px;
+  border:0; border-radius:9px; background:transparent;
+  color:#64788D; font-family:inherit; font-size:14px; font-weight:600;
+  text-align:left; cursor:pointer; touch-action:manipulation;
+}
+nav.tabbar button.active{background:#EAF4FE;color:#176FB7;font-weight:700;}
+nav.tabbar button.active::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;background:var(--primary);border-radius:0 3px 3px 0;}
+nav.tabbar .icon{width:21px;height:21px;flex:0 0 21px;}
+nav.tabbar .icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;}
+.card{
+  min-width:0; margin:0 0 16px; padding:19px 20px;
+  background:#FFFFFF; border:1px solid var(--border); border-radius:11px;
+  box-shadow:none;
+}
+.card h2{margin:0 0 14px;color:#29445E;font-size:14px;font-weight:700;letter-spacing:0;}
+.card.cv1,.card.cinta{
+  position:relative;width:auto;margin:0 0 16px;padding:19px 20px;
+  text-align:left;background:#FFFFFF;border:1px solid var(--border);border-radius:11px;
+}
+.card.cv1 h2,.card.cinta h2{
+  position:static;transform:none;width:auto;min-height:0;margin:0 0 12px;padding:0;
+  display:block;background:transparent;border:0;border-radius:0;
+  color:#60758A;font-size:12px;font-weight:700;letter-spacing:.35px;text-align:left;
+  text-transform:uppercase;line-height:1.3;
+}
+.card.cv1 .cv1-ico,.card.cinta h2::after{display:none!important;}
+.card.cv1 .stat-big,.stat-big{color:#173B5B;font-size:28px;font-weight:750;letter-spacing:-.5px;line-height:1.2;}
+.stat-label{color:#718398;font-size:12px;font-weight:500;}
+.top-item{color:#334F68;border-bottom:1px solid var(--border-light);font-size:13px;padding:9px 0;}
+.card.cv1 .top-item{color:#334F68;border-color:var(--border-light);}
+.card.cv1 .empty-state,.empty-state{color:#8292A3;padding:18px 8px;font-size:13px;}
+.inicio-top{align-items:center;gap:16px;margin:0 0 18px;padding:0 2px;}
+.inicio-top .negocio-nombre{padding:0;margin:0;text-align:left;color:#18334D;font-size:17px;font-weight:750;}
+.ub-nombre{color:#29445E;font-size:13px;}
+.ub-rol{color:#718398;font-size:11px;}
+.ub-salir{color:#287FC4;text-decoration:none;font-size:12px;}
+.negocio-nombre{color:#18334D;}
+#inicioTarjetas[style=""]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px;align-items:stretch;}
+#inicioTarjetas > .card.cv1{margin:0 0 16px;min-width:0;}
+#inicioTarjetas > .row{display:contents;}
+#inicioTarjetas > .card.datos-ventas{grid-column:1 / -1;}
+#inicioTarjetas > .card.mas-vendidos{grid-column:span 2;}
+#inicioTarjetas > .card.cv1:last-child{grid-column:span 1;}
+#inicioTarjetas .stat-big{font-variant-numeric:tabular-nums;}
+#inicioTarjetas .card.cv1:first-child .stat-big{font-size:32px;color:#1676C5;}
+#inicioTarjetas .card.cv1:last-child .row{gap:8px;flex-direction:column;}
+button.primary,button.btn-premium{
+  min-height:44px;padding:10px 16px;border:1px solid #1676C5;border-radius:8px;
+  background:#1676C5;color:#FFFFFF;font-family:inherit;font-size:14px;font-weight:700;
+  box-shadow:none;cursor:pointer;touch-action:manipulation;
+}
+button.primary{width:100%;}
+button.secondary{
+  min-height:42px;padding:9px 14px;border:1px solid #C9D8E7;border-radius:8px;
+  background:#FFFFFF;color:#31516D;font-family:inherit;font-size:13px;font-weight:650;
+  box-shadow:none;cursor:pointer;touch-action:manipulation;
+}
+button.danger{min-height:42px;padding:9px 14px;border:1px solid #C83D4B;border-radius:8px;background:#C83D4B;color:#FFFFFF;font-size:13px;}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(89,169,245,.35);outline-offset:2px;}
+button:active{filter:brightness(.97);}
+.row{gap:10px;align-items:center;}
+input[type=text],input[type=number],input[type=password],input[type=file],select,textarea{
+  width:100%;min-height:42px;padding:9px 11px;border:1px solid #CBD8E5;border-radius:7px;
+  background:#FFFFFF;color:#18334D;font-family:inherit;font-size:14px;box-shadow:none;
+}
+input::placeholder,textarea::placeholder{color:#9AA9B8;}
+select option{color:#18334D;background:#FFFFFF;}
+input[type=radio]{accent-color:#1676C5;}
+label{color:#60758A;font-size:12px;font-weight:600;}
+.field{margin-bottom:13px;}
+#tab1 .cardAcceso,#cardAcceso{max-width:540px;margin:38px auto 0;}
+#cardAcceso .acceso-fila label{color:#526A80;}
+#cardAcceso .acceso-fila input{color:#18334D;}
+#btnEntrar{width:100%;}
+#tab2.active{display:block;height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:18px;}
+#tab2 > #sinReporte{position:sticky;top:0;z-index:5;width:100%;margin-top:0;background:#59A9F5;}
+#tab2 > #reporteActivo{width:100%;min-width:0;}
+#tab2 > .card.i-cal{width:100%;margin:18px 0 12px;}
+#sinReporte p{color:#718398!important;}
+#reporteActivo{min-width:0;}
+#reporteActivo .row:first-of-type{margin:0 0 14px!important;}
+#reporteActivo .row:first-of-type button{min-height:46px;}
+#listaProductos{max-height:380px;overflow:auto;}
+.producto-line{gap:14px;padding:11px 0;border-color:var(--border-light);color:#29445E;font-size:13px;}
+/* Catálogo: tarjetas individuales manteniendo el orden y la distribución de datos. */
+.producto-tarjeta{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:10px 12px;background:#FFFFFF;border:1px solid #DCE6F0;border-radius:9px;}
+.producto-imagen{width:54px;height:54px;flex:0 0 54px;object-fit:cover;border:1px solid #DCE6F0;border-radius:7px;background:#F3F8FD;}
+.producto-imagen-vacia{display:flex;align-items:center;justify-content:center;color:#8BA0B4;font-size:25px;font-weight:300;}
+.producto-tarjeta .info{min-width:0;}
+.producto-acciones{display:flex;flex-direction:column;gap:6px;flex:0 0 auto;}
+.nota-campo-bloqueado{margin:0 0 12px;color:#718398;font-size:12px;}
+@media (min-width:761px) and (orientation:landscape){
+  main{overflow:hidden;}
+  .tab-content.active{height:100%;min-height:0;overflow:hidden;}
+  #tab2.active,#tab3.active{height:100%;overflow:hidden;}
+  #tab4.active{height:100%;overflow:hidden;}
+  #listaCatalogo,#listaUnidades,#listaVentasCompletadas,#listaHallazgos,#listaProductos{max-height:calc(100% - 8px);overflow-y:auto;overscroll-behavior:contain;}
+  #ajusteProductos,#ajusteUnidades{height:100%;min-height:0;overflow:hidden;}
+  #ajusteProductos>.card,#ajusteUnidades>.card{height:calc(100% - 42px);min-height:0;display:flex;flex-direction:column;}
+  #ajusteProductos #listaCatalogo,#ajusteUnidades #listaUnidades{flex:1;min-height:0;max-height:none;overflow-y:auto;}
+  #tab1 #inicioTarjetas{max-height:100%;overflow-y:auto;}
+  #tab5>.card{height:100%;min-height:0;display:flex;flex-direction:column;}
+  #tab5 #listaHallazgos{flex:1;min-height:0;max-height:none;overflow-y:auto;}
+}
+.producto-line .nombre{color:#18334D;font-weight:700;}
+.producto-line .detalle{color:#718398;font-size:12px;}
+.stock-cols{color:#718398;font-size:11px;}
+.stock-cols b{color:#29445E;font-size:13px;}
+.subtotal{color:#18334D;font-weight:750;white-space:nowrap;}
+.total-final{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);color:#1676C5;font-size:22px;font-weight:800;}
+.venta-cerrada{padding:12px 0;border-color:var(--border-light);}
+.venta-cerrada .top-item{background:#F3F8FD;color:#29445E;padding:10px;border-radius:6px;font-weight:700;}
+.venta-productos{padding:7px 8px 0;}
+.venta-producto-line{font-size:12px;color:#718398;padding:4px 0;}
+#tab3.active{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start;}
+#tab3 > .card:first-child{grid-column:1/-1;}
+#tab3 .card{min-width:0;}
+#tab3 canvas{height:170px;max-height:170px;}
+#tab3 .stat-big{font-size:23px;}
+#tab4 .ajustes-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px;}
+.ajuste-icono{
+  min-height:132px;padding:20px 12px;gap:12px;justify-content:center;
+  background:#FFFFFF;border:1px solid var(--border);border-radius:10px;
+  color:#31516D;font-size:13px;font-weight:650;
+}
+.ajuste-icono .ico{height:0;width:0;overflow:hidden;font-size:0;}
+.ajuste-icono::before{
+  content:"";display:block;width:27px;height:27px;background-repeat:no-repeat;background-position:center;background-size:contain;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231676C5' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E");
+}
+.ajuste-icono:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231676C5' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 7 9-4 9 4-9 4-9-4Z'/%3E%3Cpath d='M3 12l9 4 9-4M3 17l9 4 9-4'/%3E%3C/svg%3E");}
+.ajuste-icono:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231676C5' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16M4 12h16M4 19h16'/%3E%3Ccircle cx='8' cy='5' r='2' fill='white'/%3E%3Ccircle cx='15' cy='12' r='2' fill='white'/%3E%3Ccircle cx='10' cy='19' r='2' fill='white'/%3E%3C/svg%3E");}
+.ajuste-icono:nth-child(4)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231676C5' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6M8 13h8M8 17h8'/%3E%3C/svg%3E");}
+.ajuste-vista .card{max-width:980px;}
+.btn-volver{margin-bottom:14px;}
+#tab5 .card{max-width:none;}
+#listaHallazgos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;}
+.hallazgo-item{padding:13px 0;border-color:var(--border-light);}
+.hallazgo-categoria{color:#1676C5;font-size:11px;letter-spacing:.4px;}
+.hallazgo-texto{color:#3D566E;font-size:13px;line-height:1.45;}
+.ipb-tabla{color:#29445E;}
+.ipb-tabla th{background:#EFF5FA;color:#49647D;}
+.ipb-tabla td{border-color:var(--border-light);}
+.badge{background:#EAF4FE;color:#176FB7;border:1px solid #D3E8FA;border-radius:20px;}
+.modal-overlay{align-items:center;padding:24px;background:rgba(18,43,66,.38);}
+.modal,.modal-light{width:min(560px,calc(100vw - 48px));max-width:560px;max-height:88vh;padding:24px;background:#FFFFFF;color:#18334D;border:1px solid var(--border);border-radius:12px;}
+.modal h3,.modal-light h3{color:#18334D;font-size:17px;}
+.modal-light label{color:#60758A;}
+.sugerencias-lista{background:#FFFFFF;border:1px solid #CBD8E5;box-shadow:none;}
+.sugerencia-item{color:#29445E;border-color:var(--border-light);padding:11px 12px;}
+video{max-height:56vh;object-fit:contain;background:#0B1723;border-radius:8px;}
+.toast{bottom:22px;background:#FFFFFF;color:#18334D;border:1px solid #DCE6F0;border-radius:8px;box-shadow:none;}
+.dlg-overlay{background:rgba(18,43,66,.38);}
+.dlg{background:#FFFFFF;color:#18334D;border:1px solid var(--border);border-radius:12px;max-width:420px;box-shadow:none;}
+.dlg-input{border:1px solid #CBD8E5;border-radius:7px;background:#FFFFFF;color:#18334D;}
+.dlg-btn{background:#1676C5;border:1px solid #1676C5;border-radius:7px;}
+.dlg-btn.dlg-sec{background:#FFFFFF;color:#31516D;border-color:#C9D8E7;}
+#ajusteDatos label{color:#60758A;}
+#resultadoDiagnostico{color:#526A80!important;}
+@media (max-width:1100px){
+  header{left:158px;padding:0 20px;}
+  main{left:158px;padding:18px 18px 24px;}
+  nav.tabbar{width:158px;padding:18px 9px;}
+  #tab2.active{grid-template-columns:minmax(0,1fr) minmax(300px,.85fr);}
+  #tab4 .ajustes-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:760px), (orientation:portrait){
+  body{overflow:auto;min-height:100dvh;}
+  header{position:sticky;left:0;right:0;top:0;height:58px;padding:0 16px;}
+  main{position:relative;inset:auto;width:auto;height:auto;min-height:calc(100dvh - 58px);padding:16px 14px 92px;overflow:visible;}
+  nav.tabbar{position:fixed;inset:auto 0 0;width:auto;height:auto;padding:5px 5px env(safe-area-inset-bottom);flex-direction:row;gap:0;border-right:0;border-top:1px solid var(--border);}
+  nav.tabbar::before{display:none;}
+  nav.tabbar button{flex:1 1 0;min-height:58px;padding:7px 2px;flex-direction:column;justify-content:center;gap:3px;font-size:10px;}
+  nav.tabbar button.active::before{left:28%;right:28%;top:0;bottom:auto;width:auto;height:3px;}
+  #inicioTarjetas[style=""]{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #tab2.active,#tab3.active{display:block;}
+  #tab2 > .card.i-cal{grid-column:auto;grid-row:auto;}
+  #tab4 .ajustes-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #listaHallazgos{grid-template-columns:1fr;}
+}
+@media (max-width:420px){
+  #inicioTarjetas[style=""]{grid-template-columns:1fr;}
+  #inicioTarjetas > .card.mas-vendidos,#inicioTarjetas > .card.datos-ventas{grid-column:auto;}
+  .inicio-top .negocio-nombre{font-size:14px;}
+  .row{gap:7px;}
+}
+
+/* Nuevo producto: imagen, categoría y costo */
+.img-fila{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+button.btn-img{width:76px;height:76px;min-height:76px;padding:20px 0 0;flex:none;display:block;text-align:center;}
+button.btn-img svg{display:block;margin:0 auto;width:34px;height:34px;fill:none;stroke:#1676C5;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.img-prev{position:relative;width:76px;height:76px;flex:none;}
+.img-prev img{display:block;width:100%;height:100%;object-fit:cover;border:1px solid #CBD8E5;border-radius:8px;}
+button.img-quitar{position:absolute;top:-8px;right:-8px;width:22px;height:22px;min-height:0;padding:0;border:none;border-radius:50%;background:#D32F2F;color:#FFFFFF;font-family:inherit;font-size:14px;font-weight:700;line-height:22px;display:block;text-align:center;cursor:pointer;}
+.cat-fila{display:flex;align-items:center;gap:10px;}
+.cat-fila select{flex:1;min-width:0;}
+button.btn-cuad{width:42px;min-height:42px;height:42px;padding:0;flex:none;display:block;text-align:center;font-size:24px;font-weight:700;line-height:38px;}
+
+
+/* =========================================================
+   AJUSTE DE TAMAÑOS · elementos más compactos
+   Solo cambia dimensiones (alturas, espacios, letras e iconos); no toca la lógica.
+   ========================================================= */
+#btnAgregarProducto{width:auto;align-self:flex-start;min-height:32px;padding:5px 14px;font-size:12px;}
+@media (min-width:761px) and (orientation:landscape){
+  /* Estructura general */
+  header{left:150px;height:54px;padding:0 22px;}
+  header h1{font-size:15px;}
+  header .fecha{font-size:12px;}
+  main{top:54px;left:150px;padding:16px 22px 18px;}
+  nav.tabbar{width:150px;padding:16px 10px;gap:5px;}
+  nav.tabbar::before{padding:4px 10px 16px;font-size:12.5px;letter-spacing:1px;}
+  nav.tabbar button{flex:0 0 42px;min-height:42px;padding:0 11px;gap:10px;font-size:13px;border-radius:8px;}
+  nav.tabbar .icon{width:18px;height:18px;flex:0 0 18px;}
+  nav.tabbar .icon svg{width:18px;height:18px;}
+  /* Tarjetas y textos */
+  .card,.card.cv1,.card.cinta{margin:0 0 12px;padding:14px 16px;border-radius:10px;}
+  .card h2{margin:0 0 10px;font-size:13px;}
+  .card.cv1 h2,.card.cinta h2{margin:0 0 9px;font-size:11px;}
+  .card.cv1 .stat-big,.stat-big{font-size:24px;}
+  #inicioTarjetas .card.cv1:first-child .stat-big{font-size:27px;}
+  #tab3 .stat-big{font-size:20px;}
+  .stat-label{font-size:11px;}
+  .top-item{font-size:12px;padding:7px 0;}
+  .card.cv1 .empty-state,.empty-state{font-size:12px;padding:12px 8px;}
+  .inicio-top{margin:0 0 14px;gap:12px;}
+  .inicio-top .negocio-nombre{font-size:15px;}
+  .ub-nombre{font-size:12px;}
+  .ub-rol{font-size:10px;}
+  .ub-salir{font-size:11px;}
+  #inicioTarjetas[style=""]{gap:0 12px;}
+  #inicioTarjetas > .card.cv1{margin:0 0 12px;}
+  /* Botones y campos */
+  button.primary,button.btn-premium{min-height:36px;padding:7px 14px;font-size:13px;}
+  button.btn-premium.principal{min-height:34px;padding:6px 8px;font-size:12px;}
+  button.secondary,button.danger{min-height:34px;padding:6px 12px;font-size:12px;}
+  input[type=text],input[type=number],input[type=password],input[type=file],select,textarea{min-height:36px;padding:7px 10px;font-size:13px;}
+  label{font-size:11px;}
+  .field{margin-bottom:10px;}
+  .row{gap:8px;}
+  #cardAcceso,#tab1 .cardAcceso{max-width:440px;margin:24px auto 0;}
+  #cardAcceso .acceso-fila label{width:56px;font-size:12px;}
+  #cardAcceso .acceso-fila input{font-size:13px;}
+  /* Venta */
+  #reporteActivo .row:first-of-type button{min-height:36px;}
+  #sinReporte p{font-size:13px!important;}
+  .producto-line{gap:10px;padding:8px 0;font-size:12px;}
+  .producto-line .nombre{font-size:13px;}
+  .producto-line .detalle{font-size:11px;}
+  .stock-cols{font-size:10px;}
+  .stock-cols b{font-size:12px;}
+  .total-final{margin-top:10px;padding-top:10px;font-size:19px;}
+  .venta-cerrada{padding:9px 0;}
+  .venta-cerrada .top-item{padding:8px;}
+  .venta-producto-line{font-size:11px;padding:3px 0;}
+  .sugerencia-item{padding:8px 10px;font-size:13px;}
+  /* Catálogo */
+  .producto-tarjeta{gap:10px;margin:0 0 8px;padding:8px 10px;}
+  .producto-imagen{width:44px;height:44px;flex:0 0 44px;}
+  .producto-imagen-vacia{font-size:20px;}
+  .producto-acciones{gap:5px;}
+  .producto-acciones button{min-height:28px;padding:4px 9px!important;font-size:11px!important;}
+  .btn-volver{margin-bottom:10px;}
+  #ajusteProductos>.card,#ajusteUnidades>.card{height:calc(100% - 44px);}
+  /* Ajustes */
+  #tab4 .ajustes-grid{gap:10px;margin-bottom:12px;}
+  .ajuste-icono{min-height:96px;padding:14px 10px;gap:8px;font-size:12px;border-radius:9px;}
+  .ajuste-icono::before{width:22px;height:22px;}
+  /* Análisis y Asesor */
+  .hallazgo-item{padding:10px 0;}
+  .hallazgo-categoria{font-size:10px;}
+  .hallazgo-texto{font-size:12px;}
+  .ipb-tabla{font-size:11px;}
+  .ipb-tabla th,.ipb-tabla td{padding:5px 7px;}
+  /* Ventanas y mensajes */
+  .modal-overlay{padding:18px;}
+  .modal,.modal-light{width:min(480px,calc(100vw - 48px));max-width:480px;padding:18px 20px;}
+  .modal h3,.modal-light h3{font-size:15px;margin-bottom:12px;}
+  .img-fila{margin-bottom:12px;}
+  button.btn-img{width:60px;height:60px;min-height:60px;padding:15px 0 0;}
+  button.btn-img svg{width:28px;height:28px;}
+  .img-prev{width:60px;height:60px;}
+  button.btn-cuad{width:36px;min-height:36px;height:36px;font-size:20px;line-height:32px;}
+  .dlg{max-width:380px;padding:14px 16px;}
+  .dlg-titulo{font-size:14px;}
+  .dlg-msg{font-size:13px;margin-bottom:12px;}
+  .dlg-btn{padding:6px 14px;font-size:13px;}
+  .toast{font-size:12px;padding:8px 14px;}
+}
+
+/* Ajuste general de densidad visual para tablet: controles proporcionados y mejor uso del área útil. */
+@media (min-width:761px) and (orientation:landscape){
+  body{font-size:13px;}
+  header{height:54px;padding:0 18px;}
+  main{padding:14px 16px 16px;}
+  nav.tabbar{padding:14px 8px;}
+  nav.tabbar button{min-height:42px;padding:8px 9px;font-size:12px;}
+  .card{padding:14px 15px;margin-bottom:12px;border-radius:9px;}
+  .card h2{font-size:15px;margin-bottom:10px;}
+  .card h3{font-size:13px;}
+  button.primary,button.secondary,button.danger{min-height:36px;padding:7px 11px;font-size:12px;}
+  input[type=text],input[type=number],input[type=password],input[type=file],select,textarea{min-height:36px;padding:7px 9px;font-size:13px;}
+  label{font-size:11px;}
+  .field{margin-bottom:10px;}
+  .row{gap:8px;}
+  .total-final{font-size:19px;margin-top:10px;padding-top:10px;}
+  #tab2.active{gap:0 14px;}
+}
+.acciones-incorporar{justify-content:flex-start!important;align-items:center;gap:8px!important;}
+.btn-incorporar{width:68px!important;height:62px!important;min-height:62px!important;padding:5px!important;flex:0 0 68px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px!important;line-height:1.1;}
+.btn-incorporar-qr{font-weight:750;}
+.incorporar-icono{font-size:24px;line-height:25px;}
+.reporte-usuario{margin:-5px 0 9px;color:var(--muted-dark);font-size:11px;font-weight:600;}
+.venta-cerrada{display:block;margin:0 0 7px;padding:0;background:#fff;border:1px solid var(--border-light);border-radius:8px;overflow:hidden;}
+.venta-resumen{width:100%;min-height:52px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:#fff;border:0;color:var(--text-dark);cursor:pointer;font-family:inherit;}
+.venta-resumen-principal{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.venta-resumen-principal b{font-size:12px;}
+.venta-resumen-principal small{font-size:10px;color:var(--muted-dark);line-height:1.3;}
+.venta-resumen-total{flex:none;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;white-space:nowrap;}
+.venta-flecha{font-size:17px;transition:transform .15s;}
+.venta-resumen[aria-expanded="true"] .venta-flecha{transform:rotate(180deg);}
+.venta-cerrada.seleccionada{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary);}
+.venta-detalle{padding:8px 10px 9px;border-top:1px solid var(--border-light);}
+.venta-detalle-usuario{font-size:10px;font-weight:600;margin-bottom:5px;color:var(--muted-dark);}
+.venta-producto-line{display:flex;justify-content:space-between;gap:10px;font-size:11px;padding:4px 0;border-bottom:1px solid var(--border-light);}
+.venta-producto-line strong{white-space:nowrap;}
+.venta-extra{font-weight:700;}
+#listaVentasCompletadas{display:flex;flex-direction:column;gap:2px;}
+@media (max-width:760px),(orientation:portrait){
+  .btn-incorporar{width:62px!important;height:58px!important;min-height:58px!important;flex-basis:62px!important;}
+  .venta-resumen{min-height:50px;padding:7px 8px;}
+  .venta-resumen-principal b{font-size:12px;}
+  .venta-resumen-principal small{font-size:9px;}
+}
+
+
+/* ===== Venta: ventana Agregar producto, listado del reporte y tarjetas de Ventas del día ===== */
+.mini-img{width:46px;height:46px;flex:0 0 46px;object-fit:cover;border:1px solid #DCE6F0;border-radius:7px;background:#F3F8FD;}
+.mini-ph{display:flex;align-items:center;justify-content:center;color:#8BA0B4;}
+.mini-ph svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+
+.modal.vp-modal{width:min(760px,calc(100vw - 48px));max-width:760px;display:flex;flex-direction:column;max-height:88vh;overflow:hidden;}
+.vp-lista{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 4px;}
+.vp-pie{flex:0 0 auto;margin-top:12px;}
+.vp-ficha{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:8px 10px;background:#FFFFFF;border:1px solid #DCE6F0;border-radius:9px;}
+.vp-ficha.vp-sel{border-color:#59A9F5;box-shadow:0 0 0 1px #59A9F5;}
+.vp-ficha.vp-agotado{opacity:.6;}
+.vp-img{position:relative;flex:0 0 58px;width:58px;height:58px;min-height:58px;padding:0;margin:0;background:#F3F8FD;border:1px solid #DCE6F0;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:visible;}
+.vp-img img{width:100%;height:100%;object-fit:cover;border-radius:7px;display:block;pointer-events:none;}
+.vp-ph{display:flex;align-items:center;justify-content:center;color:#8BA0B4;pointer-events:none;}
+.vp-ph svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.vp-badge{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:#F28C28;color:#FFFFFF;font-size:12px;font-weight:700;line-height:22px;text-align:center;pointer-events:none;}
+.vp-badge[hidden]{display:none;}
+.vp-info{flex:1 1 auto;min-width:0;}
+.vp-cod{font-size:11px;font-weight:700;color:#718398;}
+.vp-nom{font-size:13px;font-weight:700;color:#18334D;overflow-wrap:anywhere;}
+.vp-disp{flex:0 0 auto;text-align:center;min-width:64px;}
+.vp-disp small,.rp-dato small,.vd-dato small{display:block;font-size:10px;font-weight:600;color:#718398;}
+.vp-disp b{font-size:14px;color:#18334D;}
+.vp-ctrl{flex:0 0 auto;display:flex;align-items:center;gap:8px;}
+button.vp-btn{width:38px;min-width:38px;height:38px;min-height:38px;padding:0;margin:0;font-size:20px;line-height:1;font-weight:700;color:#18334D;background:#FFFFFF;border:1px solid #59A9F5;border-radius:8px;cursor:pointer;}
+button.vp-btn:active{background:#EAF4FE;}
+.vp-cant{min-width:32px;text-align:center;font-size:15px;font-weight:700;color:#18334D;}
+
+.rp-ficha{display:flex;align-items:center;gap:10px;margin:0 0 7px;padding:7px 9px;background:#FFFFFF;border:1px solid #DCE6F0;border-radius:8px;}
+.rp-info{flex:1 1 auto;min-width:0;}
+.rp-cod{font-size:12px;font-weight:700;color:#18334D;overflow-wrap:anywhere;}
+.rp-det{font-size:11px;color:#718398;}
+.rp-dato{flex:0 0 auto;text-align:right;min-width:58px;}
+.rp-dato b{font-size:12px;color:#18334D;}
+
+.vd-venta{margin:0 0 10px;background:#FFFFFF;border:1px solid #DCE6F0;border-radius:9px;overflow:hidden;}
+.vd-cab{padding:8px 10px;background:#F3F8FD;border-bottom:1px solid #E8EEF5;display:flex;flex-direction:column;gap:2px;}
+.vd-titulo{font-size:12px;color:#18334D;}
+.vd-meta{font-size:11px;color:#718398;}
+.vd-lineas{padding:4px 10px;}
+.vd-linea{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #E8EEF5;}
+.vd-linea:last-child{border-bottom:none;}
+.vd-linea .mini-img{width:38px;height:38px;flex-basis:38px;}
+.vd-info{flex:1 1 auto;min-width:0;}
+.vd-nom{font-size:11px;color:#18334D;overflow-wrap:anywhere;}
+.vd-uni{font-size:10px;color:#718398;}
+.vd-dato{flex:0 0 auto;text-align:right;min-width:44px;}
+.vd-dato b{font-size:11px;color:#18334D;}
+.vd-imp b{font-weight:800;}
+.vd-extra{padding:2px 10px;font-size:10px;color:#718398;}
+.vd-pie{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-top:1px solid #E8EEF5;font-size:12px;color:#18334D;}
+.vd-pie b{font-size:13px;}
+@media (max-width:760px), (orientation:portrait){
+  .modal.vp-modal{width:calc(100vw - 24px);}
+  .vp-ficha{gap:8px;padding:7px 8px;}
+  .vp-disp{min-width:52px;}
+  button.vp-btn{width:34px;min-width:34px;height:34px;min-height:34px;}
+}
+
+/* ===== Nueva venta, eliminar venta y edición de venta ===== */
+button.btn-nueva-venta{display:inline-flex;align-items:center;gap:8px;width:auto;min-height:36px;padding:6px 14px;margin:0;background:transparent;color:#1676C5;border:1px solid #59A9F5;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:none;}
+button.btn-nueva-venta svg{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+button.btn-nueva-venta:active{background:rgba(89,169,245,.12);}
+.vd-venta{cursor:pointer;}
+.vd-venta:active{border-color:#59A9F5;}
+.vd-cab{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;}
+.vd-cab-texto{display:flex;flex-direction:column;gap:2px;min-width:0;}
+button.vd-del{flex:0 0 auto;width:28px;min-width:28px;height:28px;min-height:28px;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center;background:#C83D4B;color:#FFFFFF;border:0;border-radius:6px;font-size:20px;line-height:1;font-weight:700;cursor:pointer;box-shadow:none;}
+button.vd-del:active{background:#A9303D;}
+
+.modal.ev-modal{width:min(820px,calc(100vw - 48px));max-width:820px;display:flex;flex-direction:column;max-height:94vh;overflow:hidden;}
+.ev-cab{flex:0 0 auto;border:1px solid #E8EEF5;border-radius:8px;margin-bottom:8px;}
+.ev-lineas{flex:1 1 auto;min-height:90px;overflow-y:auto;overscroll-behavior:contain;padding:2px;}
+.ev-linea{display:flex;align-items:center;gap:8px;margin:0 0 6px;padding:6px 8px;background:#FFFFFF;border:1px solid #DCE6F0;border-radius:8px;}
+.ev-linea .mini-img{width:38px;height:38px;flex-basis:38px;}
+.ev-info{flex:1 1 auto;min-width:0;}
+.ev-campo{flex:0 0 78px;display:block;}
+.ev-campo small{display:block;font-size:10px;font-weight:600;color:#718398;}
+.ev-linea input[type=number]{width:100%;min-height:32px;padding:4px 6px;font-size:12px;box-sizing:border-box;}
+.ev-cant{flex:0 0 auto;display:flex;align-items:center;gap:4px;}
+.ev-cant input[type=number]{width:60px;text-align:center;}
+.ev-cant button.vp-btn{width:30px;min-width:30px;height:30px;min-height:30px;font-size:18px;}
+.ev-linea .vd-dato{min-width:62px;}
+.ev-barra{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0;}
+button.ev-agregar{min-height:32px;padding:4px 12px;font-size:12px;}
+.ev-total{font-size:15px;font-weight:800;color:#1676C5;}
+.ev-pago{flex:0 0 auto;border-top:1px solid #E8EEF5;padding-top:8px;}
+.ev-metodos{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#18334D;margin-bottom:6px;}
+.ev-metodos label{display:flex;align-items:center;gap:6px;color:#18334D;font-size:13px;font-weight:600;}
+.ev-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 10px;}
+.ev-campos .field{margin-bottom:6px;}
+.ev-pie{flex:0 0 auto;margin-top:8px;}
+@media (max-width:760px), (orientation:portrait){
+  .modal.ev-modal{width:calc(100vw - 24px);}
+  .ev-linea{flex-wrap:wrap;}
+}
+
+/* ===== Filtro por categorías (Agregar producto) y botones de Editar venta ===== */
+.vp-cats{flex:0 0 auto;display:flex;flex-wrap:nowrap;gap:8px;margin:0 0 8px;padding:8px;background:#F3F8FD;border:1px solid #DCE6F0;border-radius:9px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
+button.vp-cat{flex:0 0 auto;width:auto;min-height:32px;padding:4px 14px;margin:0;background:#FFFFFF;color:#1676C5;border:1px solid #59A9F5;border-radius:16px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:none;}
+button.vp-cat.activo{background:#1676C5;color:#FFFFFF;border-color:#1676C5;}
+.vp-ficha.vp-oculta{display:none;}
+.vp-vacio[hidden]{display:none;}
+.modal.ev-modal .ev-pie{justify-content:center;gap:12px;}
+.modal.ev-modal .ev-pie > button{flex:0 0 auto;width:auto;min-width:96px;min-height:34px;padding:6px 22px;font-size:13px;}
+
+/* ===== Salir del sistema, barra inactiva sin usuario, acceso centrado ===== */
+nav.tabbar button.tab-salir{margin-top:6px;}
+nav.tabbar button.tab-salir.armado{background:#FDECEE;color:#C83D4B;}
+nav.tabbar button.inactiva{opacity:.4;cursor:default;pointer-events:none;}
+.pantalla-cerrada{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:var(--bg);}
+.pc-caja{width:min(320px,calc(100vw - 48px));padding:22px 20px;text-align:center;background:#FFFFFF;border:1px solid var(--border);border-radius:11px;}
+.pc-caja h3{margin:0 0 6px;color:#18334D;font-size:16px;}
+.pc-caja p{margin:0 0 14px;color:#718398;font-size:13px;}
+.pc-caja button{width:auto;min-height:36px;padding:6px 18px;}
+
+#tab1.sin-sesion{position:relative;min-height:100%;display:flex;align-items:center;justify-content:center;}
+#tab1.sin-sesion .inicio-top{position:absolute;top:0;left:0;right:0;margin:0;}
+#tab1.sin-sesion #cardAcceso{width:min(320px,100%);max-width:320px;margin:0;padding:16px 18px;}
+#cardAcceso h2{margin-bottom:10px;}
+#cardAcceso .acceso-fila{margin-bottom:8px;}
+#cardAcceso .acceso-fila label{width:56px;font-size:12px;}
+#cardAcceso .acceso-fila input{min-height:34px;padding:5px 9px;font-size:13px;}
+#cardAcceso #btnEntrar{width:100%;min-height:36px;padding:6px 14px;margin-top:4px;font-size:13px;}
+
+/* ===== Inicio: Datos de ventas y Más vendidos ===== */
+.dv-grid{display:grid;grid-template-columns:1.15fr .85fr 1.6fr;align-items:stretch;}
+.dv-bloque{min-width:0;padding:0 22px;border-left:1px solid var(--border-light);}
+.dv-bloque:first-child{padding-left:0;border-left:0;}
+.dv-bloque:last-child{padding-right:0;}
+.dv-rotulo{margin:0 0 8px;color:#60758A;font-size:11px;font-weight:700;letter-spacing:.35px;text-transform:uppercase;}
+#inicioTarjetas .dv-total .stat-big{font-size:32px;color:#1676C5;}
+#inicioTarjetas .dv-reportes .stat-big{font-size:32px;color:#173B5B;}
+.dv-pagos .top-item{padding:5px 0;font-size:12px;}
+.dv-pagos .top-item:first-child{padding-top:0;}
+
+.mv-ficha{display:grid;grid-template-columns:24px 46px minmax(0,1.5fr) repeat(3,minmax(70px,.6fr));align-items:center;gap:10px;margin:0 0 8px;padding:8px 10px;background:#FFFFFF;border:1px solid #DCE6F0;border-radius:9px;}
+.mv-ficha:last-child{margin-bottom:0;}
+.mv-rank{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#EAF4FE;color:#1676C5;font-size:11px;font-weight:700;}
+.mv-nom{color:#18334D;font-size:13px;font-weight:700;overflow-wrap:anywhere;}
+.mv-uni{color:#718398;font-size:11px;}
+.mv-dato{text-align:center;border-left:1px solid #E8EEF5;padding-left:8px;}
+.mv-dato small{display:block;color:#718398;font-size:10px;font-weight:600;}
+.mv-dato b{color:#18334D;font-size:14px;font-variant-numeric:tabular-nums;}
+.mv-pct b{color:#1676C5;}
+.mv-barra{display:block;height:4px;margin-top:4px;background:#E8EEF5;border-radius:2px;overflow:hidden;}
+.mv-barra i{display:block;height:100%;background:#59A9F5;border-radius:2px;}
+  .mv-ficha.mv-analisis{grid-template-columns:24px 46px minmax(0,1.5fr) minmax(105px,.8fr);}
+  .mv-ficha.mv-analisis .mv-metrica{text-align:right;border-left:1px solid #E8EEF5;padding-left:8px;}
+  .mv-ficha.mv-analisis .mv-metrica b{display:block;color:#18334D;font-size:13px;font-variant-numeric:tabular-nums;}
+  .mv-ficha.mv-analisis .mv-metrica small{display:block;color:#718398;font-size:10px;font-weight:600;}
+  @media (max-width:760px),(orientation:portrait){
+    .mv-ficha.mv-analisis{grid-template-columns:22px 40px minmax(0,1fr) minmax(82px,auto);gap:6px;padding:7px;}
+    .mv-ficha.mv-analisis .mini-img{width:40px;height:40px;flex-basis:40px;}
+    .mv-ficha.mv-analisis .mv-metrica{padding-left:5px;}
+  }
+@media (max-width:760px), (orientation:portrait){
+  .dv-grid{grid-template-columns:1fr;}
+  .dv-bloque,.dv-bloque:first-child,.dv-bloque:last-child{padding:10px 0;border-left:0;border-top:1px solid var(--border-light);}
+  .dv-bloque:first-child{border-top:0;padding-top:0;}
+  .mv-ficha{grid-template-columns:24px 46px minmax(0,1fr) repeat(3,minmax(54px,auto));gap:6px;}
+}
 </style>
 </head>
 <body>
@@ -247,25 +799,28 @@ window.addEventListener('error', function(e){
       </div>
     </div>
     <div id="inicioTarjetas" style="display:none">
-    <div class="card cv1">
-      <h2>Total vendido hoy<span class="cv1-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#0A2A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 11.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/></svg></span></h2>
-      <div class="stat-big" id="t1-total">$0.00</div>
-    </div>
-    <div class="row" style="margin:34px 0 12px;">
-      <div class="card cv1">
-        <h2>Reportes cerrados<span class="cv1-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#0A2A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span></h2>
-        <div class="stat-big" id="t1-reportes">0</div>
+    <div class="card cv1 datos-ventas">
+      <h2>Datos de ventas</h2>
+      <div class="dv-grid">
+        <div class="dv-bloque dv-total">
+          <div class="dv-rotulo">Total vendido hoy</div>
+          <div class="stat-big" id="t1-total">$0.00</div>
+        </div>
+        <div class="dv-bloque dv-reportes">
+          <div class="dv-rotulo">Reportes cerrados</div>
+          <div class="stat-big" id="t1-reportes">0</div>
+        </div>
+        <div class="dv-bloque dv-pagos">
+          <div class="dv-rotulo">Pagos por tipo</div>
+          <div id="t1-pagos">
+            <div class="top-item"><span>Transferencia:&nbsp;&nbsp;[0]</span><span>$0.00</span></div>
+            <div class="top-item"><span>Efectivo:&nbsp;&nbsp;[0]</span><span>$0.00</span></div>
+            <div class="top-item"><span>Mixto:&nbsp;&nbsp;[0]</span><span>$0.00</span></div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="card cv1">
-      <h2>Pagos por tipo<span class="cv1-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#0A2A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span></h2>
-      <div id="t1-pagos">
-        <div class="top-item"><span>Transferencia:&nbsp;&nbsp;[0]</span><span>$0.00</span></div>
-        <div class="top-item"><span>Efectivo:&nbsp;&nbsp;[0]</span><span>$0.00</span></div>
-        <div class="top-item"><span>Mixto:&nbsp;&nbsp;[0]</span><span>$0.00</span></div>
-      </div>
-    </div>
-    <div class="card cv1">
+    <div class="card cv1 mas-vendidos">
       <h2>Más vendidos hoy (por cantidad)<span class="cv1-ico"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#0A2A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span></h2>
       <div id="t1-top3"><div class="empty-state">Aún no hay ventas cerradas hoy.</div></div>
     </div>
@@ -283,15 +838,15 @@ window.addEventListener('error', function(e){
   <section id="tab2" class="tab-content">
     <div id="sinReporte" class="card cinta i-doc">
       <h2>Sin reporte activo</h2>
-      <p style="font-size:14px;color:var(--muted);margin-top:0">Crea un nuevo reporte de venta para empezar a escanear productos.</p>
-      <button class="primary" id="btnNuevoReporte">+ Nuevo reporte de venta</button>
+      <p style="font-size:14px;color:var(--muted);margin-top:0">Crea un nuevo reporte de venta. Puedes agregar los productos manualmente o escaneando su código QR.</p>
+      <button type="button" class="btn-nueva-venta" id="btnNuevoReporte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h2.5l1.8 10h10.8l1.9-7.5H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/><path d="M12.5 7.5v4 M10.5 9.5h4"/></svg><span>Nueva venta</span></button>
     </div>
 
     <div id="reporteActivo" class="card cinta i-cart" style="display:none">
       <h2 id="rNombre">Reporte de venta</h2>
-      <div class="row" style="margin-bottom:12px">
-        <button class="primary" id="btnEscanear" style="padding:6px 14px">Escanear producto</button>
-        <button class="secondary" id="btnAgregarManual" style="padding:6px 14px">Agregar manualmente</button>
+      <div class="row acciones-incorporar" style="margin-bottom:12px">
+        <button class="primary btn-incorporar btn-incorporar-qr" id="btnEscanear" aria-label="Escanear código QR"><span class="incorporar-icono" aria-hidden="true">▦</span><span>QR</span></button>
+        <button class="secondary btn-incorporar" id="btnAgregarManual">Manual</button>
       </div>
       <div id="listaProductos"><div class="empty-state">Aún no hay productos en este reporte.</div></div>
       <div class="total-final" id="rTotal">Total: $0.00</div>
@@ -327,6 +882,10 @@ window.addEventListener('error', function(e){
     <div class="card">
       <h2>Ranking de productos (hoy)</h2>
       <div id="ranking"><div class="empty-state">Sin datos aún.</div></div>
+    </div>
+    <div class="card">
+      <h2>Productos con mayor margen de utilidad</h2>
+      <div id="productosMayorUtilidad"><div class="empty-state">Sin datos aún.</div></div>
     </div>
     <div class="card">
       <h2>Tendencia de ventas (últimos 7 días)</h2>
@@ -461,6 +1020,7 @@ window.addEventListener('error', function(e){
   <button data-tab="3"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>Análisis</button>
   <button data-tab="4"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>Ajustes</button>
   <button data-tab="5"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg></span>Asesor</button>
+  <button type="button" class="tab-salir" id="btnSalirSistema" aria-label="Salir del sistema"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></span>Salir</button>
 </nav>
 
 <div id="toast" class="toast"></div>
@@ -601,6 +1161,16 @@ async function siguienteConsecutivo(fecha){
   return n;
 }
 
+// Regla: toda operación de venta sin completar (reporte en curso) se descarta al abrir la app y al cerrar sesión.
+async function descartarVentasSinTerminar(){
+  let descartadas = 0;
+  for(const r of await idbGetAll('reportes')){
+    if(r.estado==='en_curso'){ await idbDelete('reportes', r.id); descartadas++; }
+  }
+  reporteActivo = null;
+  return descartadas;
+}
+
 async function cargarReporteActivo(){
   const todos = await idbGetAll('reportes');
   reporteActivo = todos.find(r=>r.estado==='en_curso') || null;
@@ -655,8 +1225,11 @@ document.getElementById('btnNuevoReporte').onclick = async ()=>{
   if(datos===null) return;
   const fecha = todayStr();
   const numero = await siguienteConsecutivo(fecha);
+  const sesionVenta = await obtenerSesion();
   const nuevo = {
     numeroConsecutivo:numero, fecha, cliente: datos.cliente.trim()? datos.cliente.trim(): null,
+    usuario: sesionVenta ? sesionVenta.usuario : 'No identificado',
+    rolUsuario: sesionVenta ? sesionVenta.rol : '',
     metodoPago: datos.metodoPago,
     estado:'en_curso', horaInicio:Date.now(), horaCierre:null, productos:[], totalReporte:0
   };
@@ -666,7 +1239,20 @@ document.getElementById('btnNuevoReporte').onclick = async ()=>{
   renderTab2();
 };
 
-function renderTab2(){
+const ICONO_IMG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
+async function catalogoPorCodigo(){
+  const mapa = {};
+  (await idbGetAll('productos')).forEach(p=>{ mapa[p.codigo] = p; });
+  return mapa;
+}
+function miniImagenHTML(prod, nombre){
+  return (prod && prod.imagen)
+    ? `<img class="mini-img" src="${prod.imagen}" alt="${escapeHtml(nombre||'')}">`
+    : `<div class="mini-img mini-ph" aria-label="Sin imagen">${ICONO_IMG_SVG}</div>`;
+}
+
+async function renderTab2(){
+  const cat = await catalogoPorCodigo();
   const sin = document.getElementById('sinReporte');
   const activo = document.getElementById('reporteActivo');
   if(!reporteActivo){ sin.style.display='block'; activo.style.display='none'; return; }
@@ -674,18 +1260,22 @@ function renderTab2(){
   document.getElementById('rNombre').textContent = reporteActivo.cliente
     ? reporteActivo.cliente
     : 'Reporte de venta N°'+reporteActivo.numeroConsecutivo;
+  const elUsuario = document.getElementById('rUsuario');
+  if(elUsuario) elUsuario.textContent = 'Usuario: ' + (reporteActivo.usuario || 'No identificado');
   const lista = document.getElementById('listaProductos');
   if(reporteActivo.productos.length===0){
     lista.innerHTML = '<div class="empty-state">Aún no hay productos en este reporte.</div>';
   } else {
     lista.innerHTML = reporteActivo.productos.map(p=>`
-      <div class="producto-line">
-        <div class="info">
-          <div class="nombre">${escapeHtml(p.nombre)}</div>
-          <div class="detalle">${p.cantidad} (${escapeHtml(p.unidadMedida)})&nbsp;&nbsp;x&nbsp;&nbsp;${money(p.precio)}</div>
+      <div class="rp-ficha" title="${escapeHtml(p.nombre)}">
+        ${miniImagenHTML(cat[p.codigo], p.nombre)}
+        <div class="rp-info">
+          <div class="rp-cod">${escapeHtml(p.codigo)}</div>
+          <div class="rp-det">${escapeHtml(p.unidadMedida)} · ${money(p.precio)}</div>
         </div>
-        <div class="subtotal">${money(p.subtotal)}</div>
-        <button class="link-danger" style="color:var(--danger)" onclick="eliminarLinea('${p.idLinea}')">✕</button>
+        <div class="rp-dato"><small>Cantidad</small><b>${p.cantidad}</b></div>
+        <div class="rp-dato"><small>Importe</small><b>${money(p.subtotal)}</b></div>
+        <button class="link-danger" style="color:var(--danger)" onclick="eliminarLinea('${p.idLinea}')" aria-label="Quitar del reporte">✕</button>
       </div>`).join('');
   }
   document.getElementById('rTotal').textContent = 'Total: '+money(reporteActivo.totalReporte);
@@ -709,28 +1299,82 @@ function renderTab2(){
 
 function renderizarVentaHTML(r){
   const nombre = r.cliente ? r.cliente : 'Reporte de venta N°'+r.numeroConsecutivo;
-  const hora = new Date(r.horaCierre).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
+  const hora = r.horaCierre ? new Date(r.horaCierre).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}) : '';
   const etiquetasPago = {transferencia:'Transferencia', efectivo:'Efectivo', mixto:'Mixto'};
   const pagoTexto = etiquetasPago[r.metodoPago] || '';
-  const productosHtml = r.productos.map(p=>`
+  const productosHtml = (r.productos||[]).map(p=>`
     <div class="venta-producto-line">
       <span>${p.cantidad} - ${escapeHtml(p.nombre)} (${escapeHtml(p.unidadMedida)})&nbsp;&nbsp;x&nbsp;&nbsp;${money(p.precio)}</span>
-      <span>${money(p.subtotal)}</span>
+      <strong>${money(p.subtotal)}</strong>
     </div>`).join('');
   const detalleMixto = r.metodoPago==='mixto'
-    ? `<div class="venta-producto-line" style="font-size:11px; margin-top:4px; font-weight:700;">
-        <span>Efect.: ${money(r.pagoEfectivo)} | Transf.: ${money(r.pagoTransferencia)}</span>
-      </div>`
-    : '';
+    ? `<div class="venta-producto-line venta-extra"><span>Efectivo: ${money(r.pagoEfectivo)} | Transferencia: ${money(r.pagoTransferencia)}</span></div>` : '';
   const detalleNumTransferencia = r.numeroTransferencia
-    ? `<div class="venta-producto-line" style="font-size:11px; margin-top:4px; font-weight:700;">
-        <span>N° Transferencia: ${escapeHtml(r.numeroTransferencia)}</span>
-      </div>`
-    : '';
-  return `<div class="venta-cerrada">
-    <div class="top-item"><span>${escapeHtml(nombre)} · ${hora}${pagoTexto? ' | '+pagoTexto : ''}</span><span>${money(r.totalReporte)}</span></div>
-    <div class="venta-productos">${productosHtml}${detalleMixto}${detalleNumTransferencia}</div>
-  </div>`;
+    ? `<div class="venta-producto-line venta-extra"><span>N.º transferencia: ${escapeHtml(r.numeroTransferencia)}</span></div>` : '';
+  const usuario = r.usuario || 'No identificado';
+  const ventaId = String(r.id != null ? r.id : (r.fecha+'-'+r.numeroConsecutivo));
+  const detalleId = 'detalleVenta-'+ventaId.replace(/[^a-zA-Z0-9_-]/g,'');
+  return `<article class="venta-cerrada" data-venta-id="${escapeHtml(ventaId)}">
+    <button type="button" class="venta-resumen" aria-expanded="false" aria-controls="${detalleId}">
+      <span class="venta-resumen-principal">
+        <b>${escapeHtml(nombre)}</b>
+        <small>${escapeHtml(r.fecha||'')} · ${hora}${pagoTexto?' · '+pagoTexto:''} · Usuario: ${escapeHtml(usuario)}</small>
+      </span>
+      <span class="venta-resumen-total">${money(r.totalReporte)} <span class="venta-flecha" aria-hidden="true">⌄</span></span>
+    </button>
+    <div class="venta-detalle" id="${detalleId}" hidden>
+      <div class="venta-detalle-usuario">Usuario que realizó la operación: <b>${escapeHtml(usuario)}</b></div>
+      ${productosHtml}${detalleMixto}${detalleNumTransferencia}
+    </div>
+  </article>`;
+}
+
+function renderizarVentaDiaHTML(r, cat){
+  const nombre = r.cliente ? r.cliente : 'Reporte de venta N°'+r.numeroConsecutivo;
+  const ms = r.horaCierre || r.horaInicio;
+  const hora = ms ? new Date(ms).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit',hour12:false}) : '';
+  const etiquetasPago = {transferencia:'Transferencia', efectivo:'Efectivo', mixto:'Mixto'};
+  const pagoTexto = etiquetasPago[r.metodoPago] || '';
+  const usuario = r.usuario || 'No identificado';
+  const lineas = (r.productos||[]).map(p=>`
+    <div class="vd-linea">
+      ${miniImagenHTML(cat[p.codigo], p.nombre)}
+      <div class="vd-info">
+        <div class="vd-nom"><b>${escapeHtml(p.codigo)}</b> · ${escapeHtml(p.nombre)}</div>
+        <div class="vd-uni">${escapeHtml(p.unidadMedida)}</div>
+      </div>
+      <div class="vd-dato"><small>Cantidad</small><b>${p.cantidad}</b></div>
+      <div class="vd-dato"><small>Precio</small><b>${money(p.precio)}</b></div>
+      <div class="vd-dato vd-imp"><small>Importe</small><b>${money(p.subtotal)}</b></div>
+    </div>`).join('');
+  const extraMixto = r.metodoPago==='mixto'
+    ? `<div class="vd-extra">Efectivo: ${money(r.pagoEfectivo)} | Transferencia: ${money(r.pagoTransferencia)}</div>` : '';
+  const extraTransf = r.numeroTransferencia
+    ? `<div class="vd-extra">N.º transferencia: ${escapeHtml(r.numeroTransferencia)}</div>` : '';
+  return `<article class="vd-venta" data-id="${r.id}">
+    <div class="vd-cab">
+      <div class="vd-cab-texto">
+        <b class="vd-titulo">${escapeHtml(nombre)}</b>
+        <span class="vd-meta">Hora: ${hora} · Usuario: ${escapeHtml(usuario)}${pagoTexto?' · '+pagoTexto:''}</span>
+      </div>
+      <button type="button" class="vd-del" data-del="${r.id}" aria-label="Eliminar venta">×</button>
+    </div>
+    <div class="vd-lineas">${lineas}</div>
+    ${extraMixto}${extraTransf}
+    <div class="vd-pie"><span>Total</span><b>${money(r.totalReporte)}</b></div>
+  </article>`;
+}
+
+function activarSeleccionVentas(contenedor){
+  contenedor.querySelectorAll('.venta-resumen').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const detalle = document.getElementById(btn.getAttribute('aria-controls'));
+      const abrir = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(abrir));
+      detalle.hidden = !abrir;
+      btn.closest('.venta-cerrada').classList.toggle('seleccionada', abrir);
+    });
+  });
 }
 
 async function renderListaVentas(){
@@ -742,7 +1386,225 @@ async function renderListaVentas(){
     cont.innerHTML = '<div class="empty-state">Aún no hay ventas cerradas hoy.</div>';
     return;
   }
-  cont.innerHTML = cerradosHoy.map(renderizarVentaHTML).join('');
+  const cat = await catalogoPorCodigo();
+  cont.innerHTML = cerradosHoy.map(r=>renderizarVentaDiaHTML(r, cat)).join('');
+}
+
+document.getElementById('listaVentasCompletadas').addEventListener('click', (e)=>{
+  const del = e.target.closest('[data-del]');
+  if(del){ e.stopPropagation(); eliminarVentaCerrada(Number(del.dataset.del)); return; }
+  const tarjeta = e.target.closest('.vd-venta');
+  if(tarjeta) abrirEditarVenta(Number(tarjeta.dataset.id));
+});
+
+async function eliminarVentaCerrada(id){
+  const r = await idbGet('reportes', id);
+  if(!r || r.estado!=='cerrado') return;
+  if(!(await confirmar('¿Eliminar esta venta? Las existencias vendidas se devolverán al inventario. Esta acción no se puede deshacer.'))) return;
+  await asegurarJornada();
+  const porCodigo = {};
+  (r.productos||[]).forEach(l=>{ porCodigo[l.codigo] = (porCodigo[l.codigo]||0) + l.cantidad; });
+  for(const codigo of Object.keys(porCodigo)){
+    const prod = await idbGet('productos', codigo);
+    if(!prod) continue;
+    prod.vendidoJornada = Math.max(0, r2((prod.vendidoJornada||0) - porCodigo[codigo]));
+    await idbPut('productos', prod);
+  }
+  await idbDelete('reportes', id);
+  await actualizarResumenDiario(r.fecha);
+  await renderListaVentas();
+  toast('Venta eliminada.');
+}
+
+async function abrirEditarVenta(id){
+  const r = await idbGet('reportes', id);
+  if(!r || r.estado!=='cerrado') return;
+  await asegurarJornada();
+  const cat = await catalogoPorCodigo();
+  const unidades = await idbGetAll('unidades');
+  const lineas = (r.productos||[]).map(l=>({...l}));
+  const cantAntes = {};
+  (r.productos||[]).forEach(l=>{ cantAntes[l.codigo] = r2((cantAntes[l.codigo]||0) + l.cantidad); });
+  const cantAhora = (codigo)=> r2(lineas.filter(l=>l.codigo===codigo).reduce((t,l)=>t+(Number(l.cantidad)||0),0));
+  // Existencia que tendría el producto si esta venta no existiera
+  const libre = (prod)=> r2(existenciaActual(prod) + (cantAntes[prod.codigo]||0));
+
+  const nombre = r.cliente ? r.cliente : 'Reporte de venta N°'+r.numeroConsecutivo;
+  const ms = r.horaCierre || r.horaInicio;
+  const hora = ms ? new Date(ms).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit',hour12:false}) : '';
+  const usuario = r.usuario || 'No identificado';
+
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.innerHTML = `<div class="modal modal-light ev-modal">
+    <h3>Editar venta</h3>
+    <div class="vd-cab ev-cab"><div class="vd-cab-texto"><b class="vd-titulo">${escapeHtml(nombre)}</b><span class="vd-meta">Hora: ${hora} · Usuario: ${escapeHtml(usuario)}</span></div></div>
+    <div class="ev-lineas" id="evLineas"></div>
+    <div class="ev-barra">
+      <button type="button" class="secondary ev-agregar" id="evAgregar">+ Agregar producto</button>
+      <div class="ev-total" id="evTotal"></div>
+    </div>
+    <div class="ev-pago">
+      <div class="ev-metodos">
+        <label><input type="radio" name="evMetodo" value="efectivo"> Efectivo</label>
+        <label><input type="radio" name="evMetodo" value="transferencia"> Transferencia</label>
+        <label><input type="radio" name="evMetodo" value="mixto"> Mixto</label>
+      </div>
+      <div id="evMixto" class="ev-campos" style="display:none">
+        <div class="field"><label>Pagado por transferencia</label><input type="number" id="evPagoTransf" step="0.01" min="0"></div>
+        <div class="field"><label>Pagado en efectivo</label><input type="number" id="evPagoEfec" step="0.01" min="0"></div>
+        <div class="field"><label>Número de transferencia</label><input type="text" id="evNumMixto"></div>
+      </div>
+      <div id="evTransf" class="ev-campos" style="display:none">
+        <div class="field"><label>Número de transferencia</label><input type="text" id="evNumTransf"></div>
+      </div>
+    </div>
+    <div class="row ev-pie">
+      <button class="secondary" id="evCancelar">Cancelar</button>
+      <button class="primary" id="evModificar">Modificar</button>
+    </div>
+  </div>`;
+  document.body.appendChild(overlay);
+
+  const cont = overlay.querySelector('#evLineas');
+  const total = ()=> r2(lineas.reduce((t,l)=>t + (Number(l.precio)||0)*(Number(l.cantidad)||0), 0));
+  function pintarTotal(){ overlay.querySelector('#evTotal').textContent = 'Total: ' + money(total()); }
+  function pintarLineas(){
+    if(lineas.length===0){
+      cont.innerHTML = '<div class="empty-state">La venta no tiene productos.</div>';
+    } else {
+      cont.innerHTML = lineas.map((l,i)=>`
+        <div class="ev-linea" data-i="${i}">
+          ${miniImagenHTML(cat[l.codigo], l.nombre)}
+          <div class="ev-info"><div class="vd-nom"><b>${escapeHtml(l.codigo)}</b> · ${escapeHtml(l.nombre)}</div><div class="vd-uni">${escapeHtml(l.unidadMedida)}</div></div>
+          <label class="ev-campo"><small>Precio</small><input type="number" data-campo="precio" step="0.01" min="0" inputmode="decimal" value="${l.precio}"></label>
+          <div class="ev-cant">
+            <button type="button" class="vp-btn" data-act="menos" aria-label="Quitar una unidad">−</button>
+            <input type="number" data-campo="cantidad" step="0.01" min="0.01" inputmode="decimal" value="${l.cantidad}">
+            <button type="button" class="vp-btn" data-act="mas" aria-label="Agregar una unidad">+</button>
+          </div>
+          <div class="vd-dato vd-imp"><small>Importe</small><b data-imp>${money((Number(l.precio)||0)*(Number(l.cantidad)||0))}</b></div>
+          <button type="button" class="vd-del" data-act="quitar" aria-label="Quitar producto">×</button>
+        </div>`).join('');
+    }
+    pintarTotal();
+  }
+  pintarLineas();
+
+  cont.addEventListener('input', (e)=>{
+    const inp = e.target.closest('input[data-campo]'); if(!inp) return;
+    const fila = inp.closest('.ev-linea'); const l = lineas[Number(fila.dataset.i)];
+    l[inp.dataset.campo] = inp.value === '' ? '' : parseFloat(inp.value);
+    fila.querySelector('[data-imp]').textContent = money((Number(l.precio)||0)*(Number(l.cantidad)||0));
+    pintarTotal();
+  });
+  cont.addEventListener('click', (e)=>{
+    const btn = e.target.closest('[data-act]'); if(!btn) return;
+    const i = Number(btn.closest('.ev-linea').dataset.i); const l = lineas[i];
+    if(btn.dataset.act==='quitar'){ lineas.splice(i,1); pintarLineas(); return; }
+    const actual = Number(l.cantidad)||0;
+    if(btn.dataset.act==='menos'){
+      if(actual - 1 <= 0) return;
+      l.cantidad = r2(actual - 1);
+    } else {
+      const prod = cat[l.codigo];
+      if(prod){
+        const disponible = r2(libre(prod) - cantAhora(l.codigo));
+        if(disponible <= 0){ toast('Producto agotado: '+l.nombre+'. No hay existencias para vender.', 'error'); return; }
+        if(1 > disponible + 0.001){ toast('Existencia insuficiente de '+l.nombre+'. Disponible: '+disponible, 'error'); return; }
+      }
+      l.cantidad = r2(actual + 1);
+    }
+    pintarLineas();
+  });
+
+  overlay.querySelector('#evAgregar').onclick = ()=>{
+    abrirSelectorProductos({
+      base: (p)=> libre(p) - cantAhora(p.codigo),
+      alTerminar: async (codigos, sel, mapa, unidadPorCodigo)=>{
+        for(const codigo of codigos){
+          const p = mapa[codigo]; const u = unidadPorCodigo[p.unidadCodigo];
+          cat[codigo] = p;
+          lineas.push({
+            idLinea: uid(), codigo:p.codigo, nombre:p.nombre, unidadMedida: u ? u.nombre : '',
+            precio:p.precio, costo:p.costo!=null?p.costo:null, cantidad:sel[codigo], subtotal: +(p.precio*sel[codigo]).toFixed(2)
+          });
+        }
+        pintarLineas();
+        return true;
+      }
+    });
+  };
+
+  const metodoActual = ()=> overlay.querySelector('input[name=evMetodo]:checked').value;
+  function mostrarPago(){
+    const m = metodoActual();
+    overlay.querySelector('#evMixto').style.display = m==='mixto' ? 'block' : 'none';
+    overlay.querySelector('#evTransf').style.display = m==='transferencia' ? 'block' : 'none';
+  }
+  overlay.querySelectorAll('input[name=evMetodo]').forEach(x=>{ x.onchange = mostrarPago; });
+  overlay.querySelector('input[name=evMetodo][value="'+(r.metodoPago||'efectivo')+'"]').checked = true;
+  overlay.querySelector('#evPagoTransf').value = r.pagoTransferencia!=null ? r.pagoTransferencia : '';
+  overlay.querySelector('#evPagoEfec').value = r.pagoEfectivo!=null ? r.pagoEfectivo : '';
+  overlay.querySelector('#evNumMixto').value = r.metodoPago==='mixto' ? (r.numeroTransferencia||'') : '';
+  overlay.querySelector('#evNumTransf').value = r.metodoPago==='transferencia' ? (r.numeroTransferencia||'') : '';
+  mostrarPago();
+
+  overlay.querySelector('#evCancelar').onclick = ()=>overlay.remove();
+  overlay.querySelector('#evModificar').onclick = async ()=>{
+    if(lineas.length===0){ toast('La venta debe tener al menos un producto. Para quitarla completa usa el botón rojo de la lista.', 'error'); return; }
+    for(const l of lineas){
+      if(!(Number(l.cantidad) > 0)){ toast('Cantidad inválida en '+l.nombre+'.', 'error'); return; }
+      if(l.precio==='' || isNaN(Number(l.precio)) || Number(l.precio) < 0){ toast('Precio inválido en '+l.nombre+'.', 'error'); return; }
+    }
+    await asegurarJornada();
+    const nuevoPorCodigo = {};
+    lineas.forEach(l=>{ nuevoPorCodigo[l.codigo] = r2((nuevoPorCodigo[l.codigo]||0) + Number(l.cantidad)); });
+    for(const codigo of Object.keys(nuevoPorCodigo)){
+      const prod = await idbGet('productos', codigo);
+      if(!prod) continue;
+      const maximo = r2(existenciaActual(prod) + (cantAntes[codigo]||0));
+      if(nuevoPorCodigo[codigo] > maximo + 0.001){
+        toast('Existencia insuficiente de '+prod.nombre+'. Disponible: '+maximo, 'error'); return;
+      }
+    }
+    const nuevoTotal = total();
+    const metodo = metodoActual();
+    let pagoTransferencia, pagoEfectivo, numeroTransferencia;
+    if(metodo==='mixto'){
+      pagoTransferencia = parseFloat(overlay.querySelector('#evPagoTransf').value) || 0;
+      pagoEfectivo = parseFloat(overlay.querySelector('#evPagoEfec').value) || 0;
+      if(Math.abs((pagoTransferencia + pagoEfectivo) - nuevoTotal) > 0.01){
+        toast('La suma de transferencia y efectivo no coincide con el total de la venta.', 'error'); return;
+      }
+      numeroTransferencia = overlay.querySelector('#evNumMixto').value.trim();
+      if(!numeroTransferencia){ toast('Debes introducir el código de la transferencia.', 'error'); return; }
+    } else if(metodo==='transferencia'){
+      numeroTransferencia = overlay.querySelector('#evNumTransf').value.trim();
+      if(!numeroTransferencia){ toast('Debes introducir el código de la transferencia.', 'error'); return; }
+    }
+    // Ajuste de existencias: vendido de la jornada = vendido − antes + ahora
+    const codigos = new Set([...Object.keys(cantAntes), ...Object.keys(nuevoPorCodigo)]);
+    for(const codigo of codigos){
+      const prod = await idbGet('productos', codigo);
+      if(!prod) continue;
+      const delta = r2((nuevoPorCodigo[codigo]||0) - (cantAntes[codigo]||0));
+      if(delta === 0) continue;
+      prod.vendidoJornada = Math.max(0, r2((prod.vendidoJornada||0) + delta));
+      await idbPut('productos', prod);
+    }
+    r.productos = lineas.map(l=>({...l, precio:Number(l.precio), cantidad:Number(l.cantidad), subtotal:+(Number(l.precio)*Number(l.cantidad)).toFixed(2)}));
+    r.totalReporte = r.productos.reduce((t,l)=>t+l.subtotal,0);
+    r.metodoPago = metodo;
+    delete r.pagoTransferencia; delete r.pagoEfectivo; delete r.numeroTransferencia;
+    if(metodo==='mixto'){ r.pagoTransferencia = pagoTransferencia; r.pagoEfectivo = pagoEfectivo; }
+    if(numeroTransferencia) r.numeroTransferencia = numeroTransferencia;
+    await idbPut('reportes', r);
+    await actualizarResumenDiario(r.fecha);
+    overlay.remove();
+    await renderListaVentas();
+    toast('Venta modificada.');
+  };
 }
 
 function escapeHtml(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
@@ -791,7 +1653,7 @@ document.getElementById('btnFinVenta').onclick = async ()=>{
     }
     reporteActivo.numeroTransferencia = numTransf;
   }
-  if(!(await confirmar('¿Finalizar y guardar esta venta? No podrá modificarse después.'))) return;
+  if(!(await confirmar('Está a punto de terminar la venta. ¿Desea continuar? Después podrá modificar los datos de la venta si lo desea.'))) return;
   reporteActivo.estado='cerrado';
   reporteActivo.horaCierre=Date.now();
   await guardarReporteActivo();
@@ -806,91 +1668,141 @@ document.getElementById('btnFinVenta').onclick = async ()=>{
 /* ======================= ESCANEO QR ======================= */
 document.getElementById('btnEscanear').onclick = abrirEscaner;
 
-document.getElementById('btnAgregarManual').onclick = async ()=>{
-  const productos = await idbGetAll('productos');
+/* Selector de productos (ficha por producto con − / + y toque en la imagen).
+   opc.base(p): existencia disponible del producto en este contexto.
+   opc.alTerminar(codigos, sel, mapa, unidadPorCodigo): devuelve true si se debe cerrar la ventana. */
+async function abrirSelectorProductos(opc){
+  await asegurarJornada();
+  const productos = (await idbGetAll('productos')).sort((x,y)=>String(x.nombre).localeCompare(String(y.nombre),'es'));
   const unidades = await idbGetAll('unidades');
   const unidadPorCodigo = {}; unidades.forEach(u=>unidadPorCodigo[u.codigo]=u);
-  let productoSeleccionado = null;
+  const mapa = {}, disp = {}, sel = {};
+  productos.forEach(p=>{
+    mapa[p.codigo] = p;
+    disp[p.codigo] = r2(opc.base(p));
+  });
 
   const overlay = document.createElement('div');
   overlay.className='modal-overlay';
-  overlay.innerHTML = `<div class="modal modal-light">
+  // Categorías: las del catálogo más las que usen los productos
+  const categorias = [];
+  const vistas = new Set();
+  [...(await obtenerCategorias()), ...productos.map(p=>p.categoria||'')].forEach(c=>{
+    const t = String(c||'').trim(); if(!t || vistas.has(t.toLowerCase())) return;
+    vistas.add(t.toLowerCase()); categorias.push(t);
+  });
+  const botonesCat = '<button type="button" class="vp-cat activo" data-cat="">Todos</button>' +
+    categorias.map(c=>`<button type="button" class="vp-cat" data-cat="${escapeHtml(c.toLowerCase())}">${escapeHtml(c)}</button>`).join('');
+  const fichas = productos.map(p=>{
+    const agotado = disp[p.codigo] <= 0;
+    const img = p.imagen
+      ? `<img src="${p.imagen}" alt="${escapeHtml(p.nombre)}">`
+      : `<span class="vp-ph">${ICONO_IMG_SVG}</span>`;
+    return `<div class="vp-ficha${agotado?' vp-agotado':''}" data-codigo="${escapeHtml(p.codigo)}" data-cat="${escapeHtml(String(p.categoria||'').trim().toLowerCase())}">
+      <button type="button" class="vp-img" data-act="img" aria-label="Agregar una unidad de ${escapeHtml(p.nombre)}">${img}<span class="vp-badge" hidden>0</span></button>
+      <div class="vp-info"><div class="vp-cod">${escapeHtml(p.codigo)}</div><div class="vp-nom">${escapeHtml(p.nombre)}</div></div>
+      <div class="vp-disp"><small>Disponible</small><b>${disp[p.codigo]}</b></div>
+      <div class="vp-ctrl">
+        <button type="button" class="vp-btn" data-act="menos" aria-label="Quitar una unidad">−</button>
+        <span class="vp-cant">0</span>
+        <button type="button" class="vp-btn" data-act="mas" aria-label="Agregar una unidad">+</button>
+      </div>
+    </div>`;
+  }).join('');
+  overlay.innerHTML = `<div class="modal modal-light vp-modal">
     <h3>Agregar producto</h3>
-    <div class="field" style="position:relative;">
-      <label>Producto</label>
-      <input type="text" id="mNombre" placeholder="Escribe para buscar..." autocomplete="off">
-      <div id="mSugerencias" class="sugerencias-lista"></div>
-    </div>
-    <div class="field"><label>Código</label><input type="text" id="mCodigo" disabled></div>
-    <div class="field"><label>Unidad de medida</label><input type="text" id="mUnidad" disabled></div>
-    <div class="field"><label>Precio</label><input type="number" id="mPrecio" step="0.01" min="0" disabled></div>
-    <div class="field"><label>Cantidad</label><input type="number" id="mCantidad" value="1" min="0.01" step="0.01"></div>
-    <div class="row">
+    <div class="vp-cats" id="vpCats">${botonesCat}</div>
+    <div class="vp-lista">${productos.length ? fichas : '<div class="empty-state">No hay productos en el catálogo.</div>'}<div class="empty-state vp-vacio" hidden>No hay productos en esta categoría.</div></div>
+    <div class="row vp-pie">
       <button class="secondary" id="btnCancelarManual">Cancelar</button>
-      <button class="primary" id="btnConfirmarManual">Agregar</button>
+      <button class="primary" id="btnConfirmarManual">Terminar</button>
     </div>
   </div>`;
   document.body.appendChild(overlay);
 
-  const inputNombre = document.getElementById('mNombre');
-  const sugerenciasDiv = document.getElementById('mSugerencias');
-
-  function limpiarSeleccion(){
-    productoSeleccionado = null;
-    document.getElementById('mCodigo').value = '';
-    document.getElementById('mUnidad').value = '';
-    document.getElementById('mPrecio').value = '';
+  function pintar(codigo){
+    const f = overlay.querySelector('.vp-ficha[data-codigo="'+CSS.escape(codigo)+'"]');
+    if(!f) return;
+    const q = sel[codigo] || 0;
+    f.querySelector('.vp-cant').textContent = q;
+    const badge = f.querySelector('.vp-badge');
+    badge.textContent = q;
+    badge.hidden = q <= 0;
+    f.classList.toggle('vp-sel', q > 0);
   }
 
-  function mostrarSugerencias(filtro){
-    const texto = filtro.trim().toLowerCase();
-    const coincidencias = texto
-      ? productos.filter(p=>p.nombre.toLowerCase().includes(texto)).slice(0,8)
-      : productos;
-    if(coincidencias.length===0){
-      sugerenciasDiv.innerHTML = '<div class="sugerencia-item">Sin coincidencias</div>';
-      sugerenciasDiv.style.display='block';
-      return;
+  function cambiar(codigo, delta){
+    const p = mapa[codigo]; if(!p) return;
+    const actual = sel[codigo] || 0;
+    if(delta < 0 && actual <= 0) return;
+    const nuevo = r2(actual + delta);
+    if(delta > 0){
+      if(p.precio==null){ toast('Este producto no tiene precio definido en el catálogo. Agrégalo en Ajustes.', 'error'); return; }
+      if(disp[codigo] <= 0){ toast('Producto agotado: '+p.nombre+'. No hay existencias para vender.', 'error'); return; }
+      if(nuevo > disp[codigo] + 0.001){ toast('Existencia insuficiente de '+p.nombre+'. Disponible: '+disp[codigo], 'error'); return; }
     }
-    sugerenciasDiv.innerHTML = coincidencias.map(p=>`<div class="sugerencia-item" data-codigo="${escapeHtml(p.codigo)}">${escapeHtml(p.nombre)}</div>`).join('');
-    sugerenciasDiv.style.display='block';
-    sugerenciasDiv.querySelectorAll('.sugerencia-item[data-codigo]').forEach(el=>{
-      el.onclick = ()=>{
-        const p = productos.find(pp=>pp.codigo===el.dataset.codigo);
-        productoSeleccionado = p;
-        inputNombre.value = p.nombre;
-        document.getElementById('mCodigo').value = p.codigo;
-        const u = unidadPorCodigo[p.unidadCodigo];
-        document.getElementById('mUnidad').value = u? (u.nombre+' ('+u.abreviatura+')') : '';
-        document.getElementById('mPrecio').value = p.precio!=null? p.precio : '';
-        sugerenciasDiv.innerHTML=''; sugerenciasDiv.style.display='none';
-      };
-    });
+    if(nuevo <= 0) delete sel[codigo]; else sel[codigo] = nuevo;
+    pintar(codigo);
   }
 
-  inputNombre.oninput = ()=>{ limpiarSeleccion(); mostrarSugerencias(inputNombre.value); };
-  inputNombre.onfocus = ()=>{ mostrarSugerencias(inputNombre.value); };
+  overlay.querySelector('#vpCats').addEventListener('click', (e)=>{
+    const btn = e.target.closest('.vp-cat'); if(!btn) return;
+    const cat = btn.dataset.cat;
+    overlay.querySelectorAll('.vp-cat').forEach(b=>b.classList.toggle('activo', b===btn));
+    let visibles = 0;
+    overlay.querySelectorAll('.vp-ficha').forEach(f=>{
+      const oculta = cat !== '' && f.dataset.cat !== cat;
+      f.classList.toggle('vp-oculta', oculta);
+      if(!oculta) visibles++;
+    });
+    const vacio = overlay.querySelector('.vp-vacio');
+    if(vacio) vacio.hidden = visibles > 0 || productos.length === 0;
+    overlay.querySelector('.vp-lista').scrollTop = 0;
+  });
+
+  overlay.querySelector('.vp-lista').addEventListener('click', (e)=>{
+    const btn = e.target.closest('[data-act]');
+    if(!btn) return;
+    const codigo = btn.closest('.vp-ficha').dataset.codigo;
+    const act = btn.dataset.act;
+    cambiar(codigo, act==='menos' ? -1 : 1);
+  });
 
   document.getElementById('btnCancelarManual').onclick = ()=>overlay.remove();
   document.getElementById('btnConfirmarManual').onclick = async ()=>{
-    if(!productoSeleccionado){ toast('Selecciona un producto de la lista.', 'error'); return; }
-    const precio = parseFloat(document.getElementById('mPrecio').value);
-    const cantidad = parseFloat(document.getElementById('mCantidad').value);
-    if(isNaN(precio) || precio<0){ toast('Precio inválido.', 'error'); return; }
-    if(isNaN(cantidad) || cantidad<=0){ toast('Cantidad inválida.', 'error'); return; }
-    if(!(await validarExistencia(productoSeleccionado.codigo, productoSeleccionado.nombre, cantidad))) return;
-    const u = unidadPorCodigo[productoSeleccionado.unidadCodigo];
-    const unidadMedida = u? u.nombre : '';
-    const linea = {
-      idLinea: uid(), codigo:productoSeleccionado.codigo, nombre:productoSeleccionado.nombre,
-      unidadMedida, precio, cantidad, subtotal: +(precio*cantidad).toFixed(2)
-    };
-    reporteActivo.productos.push(linea);
-    reporteActivo.totalReporte = reporteActivo.productos.reduce((s,p)=>s+p.subtotal,0);
-    await guardarReporteActivo();
-    renderTab2();
-    overlay.remove();
+    const codigos = productos.map(p=>p.codigo).filter(c=>sel[c] > 0);
+    if(codigos.length === 0){ toast('Selecciona al menos un producto.', 'warning'); return; }
+    if(await opc.alTerminar(codigos, sel, mapa, unidadPorCodigo)) overlay.remove();
   };
+}
+
+document.getElementById('btnAgregarManual').onclick = ()=>{
+  if(!reporteActivo) return;
+  abrirSelectorProductos({
+    base: (p)=>{
+      const enReporte = reporteActivo.productos.filter(l=>l.codigo===p.codigo).reduce((t,l)=>t+l.cantidad,0);
+      return existenciaActual(p) - enReporte;
+    },
+    alTerminar: async (codigos, sel, mapa, unidadPorCodigo)=>{
+      for(const codigo of codigos){
+        const p = mapa[codigo];
+        if(!(await validarExistencia(codigo, p.nombre, sel[codigo]))) return false;
+      }
+      for(const codigo of codigos){
+        const p = mapa[codigo];
+        const u = unidadPorCodigo[p.unidadCodigo];
+        const cantidad = sel[codigo];
+        reporteActivo.productos.push({
+          idLinea: uid(), codigo:p.codigo, nombre:p.nombre, unidadMedida: u ? u.nombre : '',
+          precio:p.precio, costo:p.costo!=null?p.costo:null, cantidad, subtotal: +(p.precio*cantidad).toFixed(2)
+        });
+      }
+      reporteActivo.totalReporte = reporteActivo.productos.reduce((t,l)=>t+l.subtotal,0);
+      await guardarReporteActivo();
+      renderTab2();
+      return true;
+    }
+  });
 };
 
 async function abrirEscaner(){
@@ -963,7 +1875,7 @@ async function procesarCodigo(raw){
     toast('Producto agotado: '+nombre+'. No hay existencias para vender.', 'error');
     return;
   }
-  pedirCantidad({codigo,nombre,unidadMedida,precio:prod.precio});
+  pedirCantidad({codigo,nombre,unidadMedida,precio:prod.precio,costo:prod.costo!=null?prod.costo:null});
 }
 
 function pedirCantidad(prod){
@@ -991,7 +1903,7 @@ function pedirCantidad(prod){
     if(!(await validarExistencia(prod.codigo, prod.nombre, cantidad))) return;
     const linea = {
       idLinea: uid(), codigo:prod.codigo, nombre:prod.nombre, unidadMedida:prod.unidadMedida,
-      precio:prod.precio, cantidad, subtotal: +(prod.precio*cantidad).toFixed(2)
+      precio:prod.precio, costo:prod.costo!=null?prod.costo:null, cantidad, subtotal: +(prod.precio*cantidad).toFixed(2)
     };
     reporteActivo.productos.push(linea);
     reporteActivo.totalReporte = reporteActivo.productos.reduce((s,p)=>s+p.subtotal,0);
@@ -1037,11 +1949,30 @@ async function renderTab1(){
     <div class="top-item"><span>Mixto:&nbsp;&nbsp;[${porMixto.length}]</span><span>${money(totalMixto)}</span></div>`;
 
   const top3 = document.getElementById('t1-top3');
-  if(!resumen || resumen.topProductos.length===0){
+  const conteo = {};
+  cerradosHoy.forEach(r=>(r.productos||[]).forEach(l=>{
+    const c = conteo[l.nombre] || (conteo[l.nombre] = {codigo:l.codigo, unidad:l.unidadMedida, cantidad:0});
+    c.cantidad += l.cantidad;
+  }));
+  const top = Object.entries(conteo).sort((x,y)=>y[1].cantidad-x[1].cantidad).slice(0,6);
+  if(top.length===0){
     top3.innerHTML = '<div class="empty-state">Aún no hay ventas cerradas hoy.</div>';
   } else {
-    top3.innerHTML = resumen.topProductos.map((p,i)=>`
-      <div class="top-item"><span>${i+1}. ${escapeHtml(p.nombre)}</span><span>${p.cantidad}</span></div>`).join('');
+    const cat = await catalogoPorCodigo();
+    top3.innerHTML = top.map(([nombre,d],i)=>{
+      const prod = cat[d.codigo];
+      const vendido = r2(d.cantidad);
+      const inicio = prod ? (prod.existenciaInicial||0) : null;
+      const pct = (inicio && inicio > 0) ? Math.round(vendido/inicio*1000)/10 : null;
+      return `<div class="mv-ficha">
+        <span class="mv-rank">${i+1}</span>
+        ${miniImagenHTML(prod, nombre)}
+        <div class="mv-info"><div class="mv-nom">${escapeHtml(nombre)}</div><div class="mv-uni">${escapeHtml(d.unidad||'')}</div></div>
+        <div class="mv-dato"><small>Vendido</small><b>${vendido}</b></div>
+        <div class="mv-dato"><small>Inicio del día</small><b>${inicio===null ? '—' : inicio}</b></div>
+        <div class="mv-dato mv-pct"><small>% del inicio</small><b>${pct===null ? '—' : pct+'%'}</b><span class="mv-barra"><i style="width:${pct===null?0:Math.min(100,pct)}%"></i></span></div>
+      </div>`;
+    }).join('');
   }
 }
 
@@ -1056,18 +1987,56 @@ async function renderTab3(){
   cerradosHoy.forEach(r=>{const h=new Date(r.horaCierre).getHours(); horas[h]+=r.totalReporte;});
   dibujarBarras('chartHoras', horas.map((v,h)=>pad(h)), horas, 1);
 
-  // Ranking completo
+  // Ranking completo: conserva cantidades e ingresos y utiliza el diseño de Más vendidos hoy.
   const rank = {};
-  cerradosHoy.forEach(r=>r.productos.forEach(p=>{
-    if(!rank[p.nombre]) rank[p.nombre]={cantidad:0,ingreso:0};
-    rank[p.nombre].cantidad += p.cantidad; rank[p.nombre].ingreso += p.subtotal;
+  cerradosHoy.forEach(r=>(r.productos||[]).forEach(p=>{
+    const key = p.codigo || p.nombre;
+    if(!rank[key]) rank[key]={codigo:p.codigo,nombre:p.nombre,unidad:p.unidadMedida,cantidad:0,ingreso:0};
+    rank[key].cantidad += Number(p.cantidad)||0;
+    rank[key].ingreso += Number(p.subtotal)||0;
   }));
-  const rankArr = Object.entries(rank).sort((a,b)=>b[1].cantidad-a[1].cantidad);
+  const catAnalisis = await catalogoPorCodigo();
+  const rankArr = Object.values(rank).sort((a,b)=>b.cantidad-a.cantidad);
   const rankDiv = document.getElementById('ranking');
-  rankDiv.innerHTML = rankArr.length? rankArr.map(([nombre,d])=>`
-    <div class="rank-row"><span>${escapeHtml(nombre)}</span><span>${d.cantidad} uds · ${money(d.ingreso)}</span></div>`).join('')
+  rankDiv.innerHTML = rankArr.length? rankArr.map((d,i)=>`
+    <div class="mv-ficha mv-analisis">
+      <span class="mv-rank">${i+1}</span>
+      ${miniImagenHTML(catAnalisis[d.codigo], d.nombre)}
+      <div class="mv-info"><div class="mv-nom">${escapeHtml(d.nombre)}</div><div class="mv-uni">${escapeHtml(d.unidad||'')}</div></div>
+      <div class="mv-metrica"><small>Cantidad · Ingreso</small><b>${r2(d.cantidad)} uds · ${money(d.ingreso)}</b></div>
+    </div>`).join('')
     : '<div class="empty-state">Sin datos aún.</div>';
 
+  // Utilidad total del día: (precio de venta - costo) × cantidad vendida.
+  const utilidadPorProducto = {};
+  cerradosHoy.forEach(r=>(r.productos||[]).forEach(p=>{
+    const key = p.codigo || p.nombre;
+    const prod = catAnalisis[p.codigo];
+    const costo = prod && prod.costo !== null && prod.costo !== undefined && prod.costo !== '' ? Number(prod.costo) : NaN;
+    const precio = Number(p.precio);
+    const cantidad = Number(p.cantidad)||0;
+    if(!utilidadPorProducto[key]) utilidadPorProducto[key]={
+      codigo:p.codigo,nombre:p.nombre,unidad:p.unidadMedida,costo:Number.isFinite(costo)?costo:null,
+      cantidad:0,precioTotal:0,utilidad:0
+    };
+    const d=utilidadPorProducto[key];
+    d.cantidad += cantidad;
+    d.precioTotal += (Number.isFinite(precio)?precio:0)*cantidad;
+    if(d.costo!==null && Number.isFinite(precio)) d.utilidad += (precio-d.costo)*cantidad;
+  }));
+  const utilidadArr=Object.values(utilidadPorProducto).sort((a,b)=>b.utilidad-a.utilidad);
+  const utilidadDiv=document.getElementById('productosMayorUtilidad');
+  utilidadDiv.innerHTML=utilidadArr.length?utilidadArr.map((d,i)=>{
+    const precioMedio=d.cantidad>0?d.precioTotal/d.cantidad:0;
+    return `<div class="mv-ficha">
+      <span class="mv-rank">${i+1}</span>
+      ${miniImagenHTML(catAnalisis[d.codigo],d.nombre)}
+      <div class="mv-info"><div class="mv-nom">${escapeHtml(d.nombre)}</div><div class="mv-uni">${escapeHtml(d.unidad||'')}</div></div>
+      <div class="mv-dato"><small>Costo</small><b>${d.costo===null?'—':money(d.costo)}</b></div>
+      <div class="mv-dato"><small>Precio</small><b>${money(precioMedio)}</b></div>
+      <div class="mv-dato mv-pct"><small>Utilidad</small><b>${d.costo===null?'—':money(d.utilidad)}</b></div>
+    </div>`;
+  }).join(''):'<div class="empty-state">Sin datos aún.</div>';
   // Tendencia de ventas (últimos 7 días)
   function fechaOffset(n){const d=new Date(); d.setDate(d.getDate()-n); return todayStr(d);}
   const cerradosTodos = todos.filter(r=>r.estado==='cerrado');
@@ -1087,15 +2056,22 @@ async function renderTab3(){
   // Participación de productos en ventas (histórico) y ranking histórico
   const histAgg = {};
   cerradosTodos.forEach(r=>r.productos.forEach(p=>{
-    if(!histAgg[p.nombre]) histAgg[p.nombre]={cantidad:0,ingreso:0};
+    if(!histAgg[p.nombre]) histAgg[p.nombre]={codigo:p.codigo,cantidad:0,ingreso:0};
+    histAgg[p.nombre].codigo = p.codigo || histAgg[p.nombre].codigo;
     histAgg[p.nombre].cantidad += p.cantidad; histAgg[p.nombre].ingreso += p.subtotal;
   }));
   const totalHistorico = Object.values(histAgg).reduce((s,d)=>s+d.ingreso,0);
   const partArr = Object.entries(histAgg).sort((a,b)=>b[1].ingreso-a[1].ingreso).slice(0,8);
   const partDiv = document.getElementById('participacion');
-  partDiv.innerHTML = partArr.length? partArr.map(([nombre,d])=>{
+  partDiv.innerHTML = partArr.length? partArr.map(([nombre,d],i)=>{
     const pct = totalHistorico? (d.ingreso/totalHistorico*100):0;
-    return `<div class="rank-row"><span>${escapeHtml(nombre)}</span><span>${pct.toFixed(1)}%</span></div>`;
+    const prod = catAnalisis[d.codigo];
+    return `<div class="mv-ficha mv-analisis">
+      <span class="mv-rank">${i+1}</span>
+      ${miniImagenHTML(prod,nombre)}
+      <div class="mv-info"><div class="mv-nom">${escapeHtml(nombre)}</div><div class="mv-uni">${r2(d.cantidad)} uds · ${money(d.ingreso)}</div></div>
+      <div class="mv-metrica"><small>Participación</small><b>${pct.toFixed(1)}%</b></div>
+    </div>`;
   }).join('') : '<div class="empty-state">Sin datos aún.</div>';
 
   const rankHistArr = Object.entries(histAgg).sort((a,b)=>b[1].cantidad-a[1].cantidad).slice(0,10);
@@ -1136,6 +2112,7 @@ function renderVentaPorDiaActual(){
   const fecha = historicoFechas[historicoIndice];
   const ventasDelDia = historicoVentasPorFecha[fecha].sort((a,b)=>b.horaCierre-a.horaCierre);
   cont.innerHTML = `<div style="text-align:center;font-size:12px;color:var(--muted-dark);margin-bottom:6px;">${fecha}</div>` + ventasDelDia.map(renderizarVentaHTML).join('');
+  activarSeleccionVentas(cont);
   contador.textContent = (historicoIndice+1) + ' / ' + historicoFechas.length;
 }
 
@@ -1183,18 +2160,10 @@ async function sembrarCatalogosIniciales(){
   }
 }
 
-async function reiniciarCatalogoProductosUnaVez(){
-  const flag = await idbGet('config','catalogoProductosReiniciadoV2');
-  if(flag) return;
-  const productos = await idbGetAll('productos');
-  for(const p of productos) await idbDelete('productos', p.codigo);
-  await idbPut('config', {clave:'catalogoProductosReiniciadoV2', valor:true});
-}
-
 /* ======================= PESTAÑA 4: AJUSTES (CATÁLOGO) ======================= */
 async function codigoTieneOperaciones(codigo){
   const todos = await idbGetAll('reportes');
-  return todos.some(r=>r.productos.some(p=>p.codigo===codigo));
+  return todos.some(r=>(r.productos||[]).some(p=>p.codigo===codigo));
 }
 
 async function renderCatalogo(){
@@ -1212,27 +2181,33 @@ async function renderCatalogo(){
     const unidadTexto = p.unidadCodigo && unidadPorCodigo[p.unidadCodigo]
       ? unidadPorCodigo[p.unidadCodigo].abreviatura
       : (p.unidadMedida || '');
-    const precioTexto = p.precio!=null ? p.precio.toFixed(2) : '0.00';
+    const precioTexto = p.precio!=null ? Number(p.precio).toFixed(2) : '0.00';
+    const costoTexto = p.costo!=null ? Number(p.costo).toFixed(2) : '—';
+    const categoriaTexto = p.categoria || '—';
     const inicial = r2(p.existenciaInicial||0);
     const agregadosHtml = (p.agregados||[]).map(a=>` <span class="agregado">[${r2(a)}]</span>`).join('');
     const vendido = r2(p.vendidoJornada||0);
     const actual = existenciaActual(p);
+    const imagenHtml = p.imagen
+      ? `<img class="producto-imagen" src="${p.imagen}" alt="${escapeHtml(p.nombre)}">`
+      : '<div class="producto-imagen producto-imagen-vacia" aria-label="Sin imagen">＋</div>';
     return `
-    <div class="producto-line">
+    <div class="producto-line producto-tarjeta">
+      ${imagenHtml}
       <div class="info">
         <div class="nombre">${escapeHtml(p.nombre)}</div>
-        <div class="detalle">${escapeHtml(p.codigo)} · ${escapeHtml(unidadTexto)}&nbsp;&nbsp;$&nbsp;${precioTexto}</div>
+        <div class="detalle">${escapeHtml(p.codigo)} · ${escapeHtml(unidadTexto)}&nbsp;&nbsp;$&nbsp;${precioTexto}&nbsp;&nbsp;·&nbsp;&nbsp;Costo: $ ${costoTexto}&nbsp;&nbsp;·&nbsp;&nbsp;Categoría: ${escapeHtml(categoriaTexto)}</div>
         <div class="stock-cols">
           <div>Inicial<b>${inicial}${agregadosHtml}</b></div>
           <div>Vendido hoy<b>${vendido}</b></div>
           <div>Existencia<b class="${actual<=0?'agotado':''}">${actual}</b></div>
         </div>
       </div>
-      <div style="display:flex; flex-direction:column; gap:6px;">
+      <div class="producto-acciones">
         <button class="secondary" style="padding:6px 10px;font-size:12px" onclick="editarProductoCatalogo('${p.codigo}')">Editar</button>
         <button class="secondary" style="padding:6px 10px;font-size:12px" onclick="agregarCantidadProducto('${p.codigo}')">Agregar</button>
       </div>
-      <button class="link-danger" onclick="eliminarProductoCatalogo('${p.codigo}')">✕</button>
+      <button class="link-danger" onclick="eliminarProductoCatalogo('${p.codigo}')" aria-label="Eliminar producto">✕</button>
     </div>`;
   }).join('');
 }
@@ -1241,18 +2216,29 @@ window.editarProductoCatalogo = async function(codigo){
   const prod = await idbGet('productos', codigo);
   if(!prod) return;
   const unidades = await idbGetAll('unidades');
-  const unidadPorCodigo = {}; unidades.forEach(u=>unidadPorCodigo[u.codigo]=u);
-  const u = unidadPorCodigo[prod.unidadCodigo];
-  const unidadTexto = u? (u.nombre+' ('+u.abreviatura+')') : '';
+  const categorias = await obtenerCategorias();
+  const tieneOps = await codigoTieneOperaciones(codigo);
+  const opcionesUnidad = unidades.map(u=>
+    `<option value="${escapeHtml(u.codigo)}" ${u.codigo===prod.unidadCodigo?'selected':''}>${escapeHtml(u.nombre)} (${escapeHtml(u.abreviatura)})</option>`
+  ).join('');
+  const opcionesCategoria = categorias.map(c=>`<option value="${escapeHtml(c)}"></option>`).join('');
+  let imagenProducto = prod.imagen || null;
   const overlay = document.createElement('div');
   overlay.className='modal-overlay';
   overlay.innerHTML = `<div class="modal modal-light">
     <h3>Editar producto</h3>
+    <div class="img-fila">
+      <button type="button" class="secondary btn-img" id="btnEditarImagen" aria-label="Cambiar imagen" title="Cambiar imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></button>
+      <div class="img-prev" id="editarImgPrev" style="display:${imagenProducto?'':'none'}"><img id="editarImgProd" alt="Imagen del producto" ${imagenProducto?`src="${imagenProducto}"`:''}><button type="button" class="img-quitar" id="btnQuitarEditarImg" aria-label="Quitar imagen">×</button></div>
+    </div>
     <div class="field"><label>Código</label><input type="text" value="${escapeHtml(prod.codigo)}" disabled></div>
-    <div class="field"><label>Nombre</label><input type="text" value="${escapeHtml(prod.nombre)}" disabled></div>
-    <div class="field"><label>Unidad de medida</label><input type="text" value="${escapeHtml(unidadTexto)}" disabled></div>
-    <div class="field"><label>Precio</label><input type="number" id="inPrecio" step="0.01" min="0" value="${prod.precio!=null? prod.precio : ''}"></div>
-    <div class="field"><label>Existencia inicial (jornada actual)</label><input type="number" id="inExistencia" step="0.01" min="0" value="${r2(prod.existenciaInicial||0)}"></div>
+    <div class="field"><label>Nombre</label><input type="text" id="editarNombre" value="${escapeHtml(prod.nombre)}"></div>
+    <div class="field"><label>Unidad de medida</label><select id="editarUnidad">${opcionesUnidad}</select></div>
+    <div class="field"><label>Categoría</label><input type="text" id="editarCategoria" list="editarCategorias" value="${escapeHtml(prod.categoria||'')}"><datalist id="editarCategorias">${opcionesCategoria}</datalist></div>
+    <div class="field"><label>Precio</label><input type="number" id="editarPrecio" step="0.01" min="0" value="${prod.precio!=null?prod.precio:''}"></div>
+    <div class="field"><label>Costo</label><input type="number" id="editarCosto" step="0.01" min="0" value="${prod.costo!=null?prod.costo:''}"></div>
+    <div class="field"><label>Cantidad (existencia inicial de la jornada actual)</label><input type="number" id="editarExistencia" step="0.01" min="0" value="${r2(prod.existenciaInicial||0)}" ${tieneOps?'disabled':''}></div>
+    ${tieneOps?'<p class="nota-campo-bloqueado">La existencia inicial está bloqueada porque este producto ya tiene operaciones registradas.</p>':''}
     <div class="row">
       <button class="secondary" id="btnCancelarProd">Cancelar</button>
       <button class="primary" id="btnGuardarProd">Guardar</button>
@@ -1260,14 +2246,38 @@ window.editarProductoCatalogo = async function(codigo){
   </div>`;
   document.body.appendChild(overlay);
   document.getElementById('btnCancelarProd').onclick = ()=>overlay.remove();
+  document.getElementById('btnEditarImagen').onclick = async ()=>{
+    const img = await pedirImagenProducto();
+    if(!img) return;
+    imagenProducto = img;
+    document.getElementById('editarImgProd').src = img;
+    document.getElementById('editarImgPrev').style.display = '';
+  };
+  document.getElementById('btnQuitarEditarImg').onclick = ()=>{
+    imagenProducto = null;
+    document.getElementById('editarImgProd').removeAttribute('src');
+    document.getElementById('editarImgPrev').style.display = 'none';
+  };
   document.getElementById('btnGuardarProd').onclick = async ()=>{
-    const precio = parseFloat(document.getElementById('inPrecio').value);
-    const existenciaInicial = parseFloat(document.getElementById('inExistencia').value);
+    const nombre = document.getElementById('editarNombre').value.trim();
+    const unidadCodigo = document.getElementById('editarUnidad').value;
+    const categoria = document.getElementById('editarCategoria').value.trim();
+    const precio = parseFloat(document.getElementById('editarPrecio').value);
+    const costoTxt = document.getElementById('editarCosto').value;
+    const costo = costoTxt==='' ? null : parseFloat(costoTxt);
+    const existenciaInput = document.getElementById('editarExistencia');
+    const existenciaInicial = tieneOps ? prod.existenciaInicial : parseFloat(existenciaInput.value);
+    if(!nombre || !unidadCodigo){ toast('Nombre y unidad de medida son obligatorios.', 'error'); return; }
     if(isNaN(precio) || precio<0){ toast('Precio inválido.', 'error'); return; }
-    if(isNaN(existenciaInicial) || existenciaInicial<0){ toast('La existencia inicial es obligatoria.', 'error'); return; }
-    await idbPut('productos', { ...prod, precio, existenciaInicial });
+    if(costo!==null && (isNaN(costo) || costo<0)){ toast('Costo inválido.', 'error'); return; }
+    if(!tieneOps && (isNaN(existenciaInicial) || existenciaInicial<0)){ toast('La existencia inicial no es válida.', 'error'); return; }
+    await idbPut('productos', {...prod, nombre, unidadCodigo, categoria, precio, costo, imagen:imagenProducto, existenciaInicial});
+    if(categoria){
+      const lista = await obtenerCategorias();
+      if(!lista.some(c=>c.toLowerCase()===categoria.toLowerCase())) await guardarCategorias(lista.concat([categoria]));
+    }
     overlay.remove();
-    renderCatalogo();
+    await renderCatalogo();
   };
 };
 
@@ -1360,8 +2370,65 @@ document.getElementById('btnExportarProductos').onclick = async ()=>{
   a.click();
 };
 
+/* ======================= NUEVO PRODUCTO: IMAGEN Y CATEGORÍAS ======================= */
+async function obtenerCategorias(){
+  const c = await idbGet('config','categorias');
+  return c && c.valor ? c.valor : [];
+}
+async function guardarCategorias(lista){ await idbPut('config', {clave:'categorias', valor:lista}); }
+
+function elegirOrigenImagen(){
+  return new Promise(resolve=>{
+    const ov = document.createElement('div');
+    ov.className = 'dlg-overlay';
+    ov.innerHTML = '<div class="dlg" role="dialog" aria-modal="true"><div class="dlg-titulo">Ventas</div>'
+      + '<div class="dlg-msg">Cargar la imagen del producto desde:</div>'
+      + '<div class="dlg-acciones"><button class="dlg-btn dlg-sec" data-o="">Cancelar</button>'
+      + '<button class="dlg-btn" data-o="galeria">Galería</button><button class="dlg-btn" data-o="camara">Cámara</button></div></div>';
+    document.body.appendChild(ov);
+    ov.querySelectorAll('.dlg-btn').forEach(b=>{ b.onclick = ()=>{ ov.remove(); resolve(b.dataset.o || null); }; });
+  });
+}
+function reducirImagen(archivo){
+  return new Promise((resolve,reject)=>{
+    const url = URL.createObjectURL(archivo);
+    const img = new Image();
+    img.onload = ()=>{
+      const max = 600;
+      const k = Math.min(1, max/Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.round(img.naturalWidth*k), h = Math.round(img.naturalHeight*k);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg', 0.8));
+    };
+    img.onerror = ()=>{ URL.revokeObjectURL(url); reject(new Error('imagen no válida')); };
+    img.src = url;
+  });
+}
+async function pedirImagenProducto(){
+  const origen = await elegirOrigenImagen();
+  if(!origen) return null;
+  return new Promise(resolve=>{
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = 'image/*';
+    if(origen === 'camara') inp.setAttribute('capture', 'environment');
+    inp.addEventListener('cancel', ()=>resolve(null));
+    inp.onchange = async ()=>{
+      const f = inp.files && inp.files[0];
+      if(!f){ resolve(null); return; }
+      try{ resolve(await reducirImagen(f)); }
+      catch(e){ toast('No se pudo cargar la imagen.', 'error'); resolve(null); }
+    };
+    inp.click();
+  });
+}
+
 document.getElementById('btnAgregarProducto').onclick = async ()=>{
   const unidades = await idbGetAll('unidades');
+  const categorias = await obtenerCategorias();
+  const opcionesCat = categorias.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+  let imagenProducto = null;
   const opciones = unidades.map(u=>
     `<option value="${escapeHtml(u.codigo)}">${escapeHtml(u.nombre)} (${escapeHtml(u.abreviatura)})</option>`
   ).join('');
@@ -1369,12 +2436,23 @@ document.getElementById('btnAgregarProducto').onclick = async ()=>{
   overlay.className='modal-overlay';
   overlay.innerHTML = `<div class="modal modal-light">
     <h3>Nuevo producto</h3>
+    <div class="img-fila">
+      <button type="button" class="secondary btn-img" id="btnImagenProd" aria-label="Cargar imagen" title="Cargar imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></button>
+      <div class="img-prev" id="imgPrevProd" style="display:none"><img id="imgProd" alt="Imagen del producto"><button type="button" class="img-quitar" id="btnQuitarImg" aria-label="Quitar imagen">×</button></div>
+    </div>
     <div class="field"><label>Código</label><input type="text" id="inCodigo"></div>
     <div class="field"><label>Nombre</label><input type="text" id="inNombre"></div>
     <div class="field"><label>Unidad de medida</label>
       <select id="inUnidad"><option value="">Selecciona una unidad</option>${opciones}</select>
     </div>
+    <div class="field"><label>Categoría</label>
+      <div class="cat-fila">
+        <select id="inCategoria"><option value="">Selecciona una categoría</option>${opcionesCat}</select>
+        <button type="button" class="secondary btn-cuad" id="btnNuevaCat" aria-label="Agregar categoría" title="Agregar categoría">+</button>
+      </div>
+    </div>
     <div class="field"><label>Precio</label><input type="number" id="inPrecio" step="0.01" min="0"></div>
+    <div class="field"><label>Costo</label><input type="number" id="inCosto" step="0.01" min="0"></div>
     <div class="field"><label>Cantidad (existencia inicial)</label><input type="number" id="inExistencia" step="0.01" min="0"></div>
     <div class="row">
       <button class="secondary" id="btnCancelarProd">Cancelar</button>
@@ -1383,18 +2461,49 @@ document.getElementById('btnAgregarProducto').onclick = async ()=>{
   </div>`;
   document.body.appendChild(overlay);
   document.getElementById('btnCancelarProd').onclick = ()=>overlay.remove();
+  document.getElementById('btnImagenProd').onclick = async ()=>{
+    const img = await pedirImagenProducto();
+    if(!img) return;
+    imagenProducto = img;
+    document.getElementById('imgProd').src = img;
+    document.getElementById('imgPrevProd').style.display = '';
+  };
+  document.getElementById('btnQuitarImg').onclick = ()=>{
+    imagenProducto = null;
+    document.getElementById('imgProd').removeAttribute('src');
+    document.getElementById('imgPrevProd').style.display = 'none';
+  };
+  document.getElementById('btnNuevaCat').onclick = async ()=>{
+    const entrada = await pedirTexto('Nombre de la nueva categoría:');
+    if(entrada === null) return;
+    const nombreCat = entrada.trim();
+    if(!nombreCat){ toast('Escribe el nombre de la categoría.', 'error'); return; }
+    const lista = await obtenerCategorias();
+    const sel = document.getElementById('inCategoria');
+    const existente = lista.find(c=>c.toLowerCase() === nombreCat.toLowerCase());
+    if(existente){ sel.value = existente; toast('Esa categoría ya existe.', 'warning'); return; }
+    lista.push(nombreCat);
+    await guardarCategorias(lista);
+    sel.innerHTML = '<option value="">Selecciona una categoría</option>'
+      + lista.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    sel.value = nombreCat;
+  };
   document.getElementById('btnGuardarProd').onclick = async ()=>{
     const codigo = document.getElementById('inCodigo').value.trim();
     const nombre = document.getElementById('inNombre').value.trim();
     const unidadCodigo = document.getElementById('inUnidad').value;
+    const categoria = document.getElementById('inCategoria').value;
     const precio = parseFloat(document.getElementById('inPrecio').value);
+    const costoTxt = document.getElementById('inCosto').value;
+    const costo = costoTxt === '' ? null : parseFloat(costoTxt);
     const existenciaInicial = parseFloat(document.getElementById('inExistencia').value);
     if(!codigo || !nombre || !unidadCodigo){ toast('Código, nombre y unidad son obligatorios.', 'error'); return; }
     if(isNaN(precio) || precio<0){ toast('Precio inválido.', 'error'); return; }
+    if(costo !== null && (isNaN(costo) || costo<0)){ toast('Costo inválido.', 'error'); return; }
     if(isNaN(existenciaInicial) || existenciaInicial<0){ toast('La cantidad (existencia inicial) es obligatoria.', 'error'); return; }
     const existente = await idbGet('productos', codigo);
     if(existente){ toast('Ya existe un producto con ese código.', 'error'); return; }
-    await idbAdd('productos', { codigo, nombre, unidadCodigo, precio, existenciaInicial, agregados:[], vendidoJornada:0, fechaJornada:todayStr() });
+    await idbAdd('productos', { codigo, nombre, unidadCodigo, categoria, precio, costo, imagen:imagenProducto, existenciaInicial, agregados:[], vendidoJornada:0, fechaJornada:todayStr() });
     overlay.remove();
     renderCatalogo();
   };
@@ -1594,6 +2703,11 @@ async function renderAcceso(){
   document.getElementById('cardAcceso').style.display = ses ? 'none' : '';
   document.getElementById('inicioTarjetas').style.display = ses ? '' : 'none';
   document.querySelector('.inicio-top').classList.toggle('con-sesion', !!ses);
+  document.getElementById('tab1').classList.toggle('sin-sesion', !ses);
+  document.querySelectorAll('nav.tabbar button[data-tab]').forEach(b=>{
+    b.disabled = !ses;
+    b.classList.toggle('inactiva', !ses);
+  });
   if(ses){
     document.getElementById('ubNombre').textContent = ses.usuario;
     document.getElementById('ubRol').textContent = ROL_TEXTO[ses.rol] || ses.rol;
@@ -1619,9 +2733,11 @@ document.getElementById('btnEntrar').onclick = async ()=>{
   toast('Sesión iniciada: '+user.usuario);
 };
 document.getElementById('btnSalir').onclick = async ()=>{
+  const descartadas = await descartarVentasSinTerminar();
   await idbDelete('config','sesion');
+  renderTab2();
   await renderAcceso();
-  toast('Sesión cerrada.');
+  toast(descartadas ? 'Sesión cerrada. La venta sin terminar fue descartada.' : 'Sesión cerrada.');
 };
 document.getElementById('btnCrearUsuario').onclick = async ()=>{
   const ses = await obtenerSesion();
@@ -1885,7 +3001,10 @@ document.getElementById('btnExportarPDF').onclick = async ()=>{
     .venta-productos{padding-left:10px;}
     .venta-producto-line{display:flex;justify-content:space-between;font-size:11px;color:#555;}
     .empty-state{color:#777;font-size:12px;}
-  </style></head><body>
+    @media (min-width:761px) and (orientation:landscape){
+    #tab2.active{display:block;height:100%;overflow-y:auto;overflow-x:hidden;}
+  }
+</style></head><body>
     <h1>${escapeHtml(nombreNegocio)}</h1>
     <div class="encabezado-linea2">Datos de operaciones — ${fechaHoy}</div>
     <hr>
@@ -2051,10 +3170,33 @@ async function renderAsesor(){
     </div>`).join('');
 }
 
+/* ======================= SALIR DEL SISTEMA ======================= */
+let salirArmado = false, salirTemporizador = null;
+document.getElementById('btnSalirSistema').onclick = async ()=>{
+  const boton = document.getElementById('btnSalirSistema');
+  if(!salirArmado){
+    salirArmado = true;
+    boton.classList.add('armado');
+    toast('Para salir del sistema debes presionar dos veces.');
+    salirTemporizador = setTimeout(()=>{ salirArmado = false; boton.classList.remove('armado'); }, 3000);
+    return;
+  }
+  clearTimeout(salirTemporizador);
+  salirArmado = false; boton.classList.remove('armado');
+  await descartarVentasSinTerminar();
+  await idbDelete('config','sesion');
+  const pantalla = document.createElement('div');
+  pantalla.className = 'pantalla-cerrada';
+  pantalla.innerHTML = '<div class="pc-caja"><h3>Sistema cerrado</h3><p>Ya puedes cerrar la aplicación.</p><button type="button" class="secondary" id="btnVolverEntrar">Volver a entrar</button></div>';
+  document.body.appendChild(pantalla);
+  document.getElementById('btnVolverEntrar').onclick = ()=>location.reload();
+  setTimeout(()=>{ try{ window.close(); }catch(e){} }, 150);
+};
+
 /* ======================= NAVEGACIÓN DE PESTAÑAS ======================= */
-document.querySelectorAll('nav.tabbar button').forEach(btn=>{
+document.querySelectorAll('nav.tabbar button[data-tab]').forEach(btn=>{
   btn.onclick = async ()=>{
-    document.querySelectorAll('nav.tabbar button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('nav.tabbar button[data-tab]').forEach(b=>b.classList.remove('active'));
     document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
     btn.classList.add('active');
     const n = btn.dataset.tab;
@@ -2073,8 +3215,8 @@ document.querySelectorAll('nav.tabbar button').forEach(btn=>{
   await aplicarNombreNegocio();
   try{ await asegurarUsuarios(); await renderAcceso(); }catch(e){ console.warn('Acceso no disponible:', e); }
   await sembrarCatalogosIniciales();
-  await reiniciarCatalogoProductosUnaVez();
   await asegurarJornada();
+  await descartarVentasSinTerminar();
   await cargarReporteActivo();
   await renderTab1();
   await renderListaVentas();
